@@ -1,0 +1,39 @@
+# Verifica cada pull request antes de integrar cambios.
+name: Validación de pull requests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build y tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - name: Sin variables de prueba
+        run: |
+          if [ -n "${SHOW_HIDDEN}${NOW}" ]; then echo "SHOW_HIDDEN o NOW están definidas"; exit 1; fi
+      - name: Instalar dependencias
+        run: npm ci
+      - name: Tests unitarios
+        run: npm run test:unit
+      - name: Chequeo de tipos
+        run: npm run check
+      - name: Build de producción
+        run: npm run build
+      - name: Tests del sitio generado
+        run: npm run test:dist
