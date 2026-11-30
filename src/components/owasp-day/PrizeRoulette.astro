@@ -20,7 +20,19 @@ import '~/styles/prize-roulette.css';
 <h1>Un poco de suerte.<br>
 <em>Una gran comunidad.</em>
 </h1>
-<p>El sorteo del OWASP Meetup+ Uruguay 2026.<br>Vení, compartí y llevate un premio.</p>
+<p>El sorteo del OWASP Meetup+ Uruguay 2026.</p>
+</section>
+<section class="prize-places" aria-label="Dos premios de igual importancia">
+  <div class="prize-places__intro"><h2>Dos premios. La misma oportunidad.</h2><p>Confirmamos cada premio cuando la persona está presente.</p></div>
+  <div class="prize-places__grid">
+    {[1, 2].map(number => (
+      <article class="prize-place" id={`prize-${number}`}>
+        <h3>Premio {number}</h3>
+        <p class="prize-place__name" id={`prize-${number}-name`}>Por sortear</p>
+        <p class="prize-place__status" id={`prize-${number}-status`}>Pendiente</p>
+      </article>
+    ))}
+  </div>
 </section>
 <section class="arena" aria-label="Ruleta de premios">
 <div class="stage-label">
@@ -48,7 +60,7 @@ import '~/styles/prize-roulette.css';
 <button id="spin" class="primary" hidden>Girar la ruleta <span>↻</span>
 </button>
 <div id="winner-actions" hidden>
-<button id="next" class="primary">Siguiente sorteo</button>
+<button id="next" class="primary">Está presente · confirmar premio</button>
 <button id="skip" class="secondary">Omitir participante · no está</button>
 </div>
 <button id="replace" class="text-button" hidden>Cargar CSV de Eventbrite</button>
@@ -60,8 +72,8 @@ import '~/styles/prize-roulette.css';
 <span>PARTICIPANTES</span>
 </div>
 <div>
-<b id="awarded">0</b>
-<span>GANADORES</span>
+<b id="awarded">0 / 2</b>
+<span>CONFIRMADOS</span>
 </div>
 <div>
 <b id="skipped">0</b>

@@ -1,4 +1,5 @@
 import { parseCSV, detectColumns, importAttendees, randomIndex } from '../lib/prize-roulette.mjs';
+import { PRIZE_COUNT, prizeProgress, selectForPrize, resolveSelection } from '../lib/prize-draw.ts';
 const root = document.querySelector('#ruleta');
 const $ = id => root.querySelector('#' + id), KEY = 'owasp-uy-meetup-2026-raffle-v1';
 let state = { pool: [], history: [], imported: false }, busy = false, locked = false, angle = 0, importData = null, toastTimer;
@@ -16,25 +17,27 @@ catch {
     $('saved-status').textContent = 'No se pudo guardar el sorteo. Mantené esta pestaña abierta.';
 } }
 function toast(message) { $('toast').textContent = message; $('toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('toast').hidden = true, 6500); }
-function active() { return state.history.at(-1)?.status === 'selected' ? state.history.at(-1) : null; }
+function active() { return prizeProgress(state).pending; }
 function render() {
-    const winner = active();
+    const progress = prizeProgress(state);
+    const winner = progress.pending;
+    renderPrizePlaces(progress);
     $('upload').hidden = state.imported;
-    $('spin').hidden = !state.imported || !!winner;
+    $('spin').hidden = !state.imported || !!winner || progress.complete;
     $('spin').disabled = busy || !state.pool.length;
-    $('replace').hidden = !state.imported;
+    $('replace').hidden = !state.imported || progress.complete;
     $('replace').disabled = busy || !!winner;
     $('reset').hidden = !state.imported;
     $('reset').disabled = busy;
     $('winner-actions').hidden = !winner || busy;
     $('remaining').textContent = state.imported ? state.pool.length : '—';
-    $('awarded').textContent = state.history.filter(h => h.status !== 'skipped').length;
+    $('awarded').textContent = `${progress.winners.length} / ${PRIZE_COUNT}`;
     $('skipped').textContent = state.history.filter(h => h.status === 'skipped').length;
-    $('stage-status').textContent = busy ? 'LA RULETA ESTÁ GIRANDO' : !state.imported ? 'ESPERANDO PARTICIPANTES' : !state.pool.length && !winner ? 'SORTEO COMPLETO' : `${state.pool.length} PARTICIPANTES EN LA RULETA`;
+    $('stage-status').textContent = busy ? 'LA RULETA ESTÁ GIRANDO' : !state.imported ? 'ESPERANDO PARTICIPANTES' : progress.complete ? 'DOS PREMIOS ENTREGADOS' : !state.pool.length && !winner ? 'NO QUEDAN PARTICIPANTES' : `PREMIO ${progress.prize} · ${state.pool.length} PARTICIPANTES`;
     if (!busy) {
-        $('winner-name').textContent = winner ? winner.name : state.imported ? (state.pool.length ? '¿Probamos suerte?' : '¡Gracias por participar!') : '¿Quién será?';
-        $('draw-kicker').textContent = winner ? '¡TENEMOS UN NOMBRE!' : 'EL PRÓXIMO PREMIO ES PARA…';
-        $('draw-help').textContent = winner ? '¡Felicitaciones! Esta persona ya salió de la ruleta. Si no está, podés omitirla y volver a sortear.' : !state.imported ? 'Cargá la lista de asistentes presentes para empezar el sorteo.' : state.pool.length ? 'Un giro, un premio. Todas las personas en la ruleta tienen la misma chance.' : 'Ya salieron todas las personas de la ruleta. ¡Gracias por ser parte de la comunidad!';
+        $('winner-name').textContent = winner ? winner.name : progress.complete ? '¡Dos premios, dos ganadores!' : state.imported ? (state.pool.length ? '¿Probamos suerte?' : 'No quedan participantes') : '¿Quién será?';
+        $('draw-kicker').textContent = progress.complete ? '¡GRACIAS POR COMPARTIR!' : `PREMIO ${progress.prize} · ${winner ? '¿ESTÁ PRESENTE?' : '¿QUIÉN SE LO LLEVA?'}`;
+        $('draw-help').textContent = winner ? 'Confirmá que está presente para entregar el premio. Si no está, omitila y volvé a girar por el mismo premio.' : progress.complete ? 'Ambos premios tienen su ganador confirmado. ¡Gracias por ser parte de la comunidad!' : !state.imported ? 'Cargá la lista de asistentes presentes para empezar el sorteo.' : state.pool.length ? 'Un giro, un premio. Todas las personas en la ruleta tienen la misma chance.' : 'Quedan premios por confirmar. Podés cargar un CSV actualizado para sumar asistentes.';
     }
     $('history').replaceChildren();
     const visibleHistory = busy ? state.history.slice(0, -1) : state.history;
@@ -56,9 +59,20 @@ function render() {
             $('history').append(card);
         }
     }
-    $('history-count').textContent = state.history.length ? `${state.history.filter(h => h.status !== 'skipped').length} personas con premio` : 'El primer nombre puede ser el tuyo.';
+    $('history-count').textContent = state.history.length ? `${progress.winners.length} de ${PRIZE_COUNT} premios confirmados` : 'El primer nombre puede ser el tuyo.';
     if (!busy)
         drawWheel();
+}
+function renderPrizePlaces(progress) {
+    for (let index = 0; index < PRIZE_COUNT; index++) {
+        const confirmed = progress.winners[index];
+        const current = progress.prize === index + 1;
+        const pending = current && !busy ? progress.pending : null;
+        $(`prize-${index + 1}-name`).textContent = confirmed?.name ?? pending?.name ?? (current && busy ? 'Sorteando…' : 'Por sortear');
+        $(`prize-${index + 1}-status`).textContent = confirmed ? 'Presente · premio confirmado' : pending ? 'Esperando confirmar presencia' : current ? 'En juego' : 'Misma oportunidad · igual importancia';
+        $(`prize-${index + 1}`).classList.toggle('is-confirmed', !!confirmed);
+        $(`prize-${index + 1}`).classList.toggle('is-current', current);
+    }
 }
 const canvas = $('wheel'), ctx = canvas.getContext('2d');
 function drawWheel(rotation = angle, pool = state.pool) { ctx.clearRect(0, 0, 1000, 1000); const count = pool.length || 12, step = 2 * Math.PI / count; const colors = ['#FFCC01', '#75AADC', '#FFFFFF', '#B8B8B8']; ctx.save(); ctx.translate(500, 500); ctx.rotate(rotation); for (let i = 0; i < count; i++) {
@@ -85,12 +99,13 @@ function drawWheel(rotation = angle, pool = state.pool) { ctx.clearRect(0, 0, 10
     }
 } ctx.beginPath(); ctx.arc(0, 0, 493, 0, 2 * Math.PI); ctx.strokeStyle = '#c9ceba'; ctx.lineWidth = 8; ctx.stroke(); ctx.restore(); }
 async function spin() {
-    if (locked || busy || active() || !state.pool.length)
+    if (locked || busy || active() || prizeProgress(state).complete || !state.pool.length)
         return;
+    const pool = [...state.pool];
+    const winner = selectForPrize(state);
+    if (!winner) return;
+    const index = pool.findIndex(person => person.id === winner.id);
     busy = true;
-    const pool = [...state.pool], index = randomIndex(pool.length), winner = pool[index];
-    state.pool.splice(index, 1);
-    state.history.push({ ...winner, status: 'selected' });
     save();
     render();
     $('draw-kicker').textContent = 'UN POQUITO DE SUSPENSO…';
@@ -122,12 +137,18 @@ async function spin() {
     setTimeout(() => $('winner-name').classList.remove('celebrate'), 1500);
 }
 $('spin').onclick = spin;
-$('next').onclick = () => { if (locked)
-    return; const winner = active(); if (!winner)
-    return; winner.status = 'won'; save(); render(); };
-$('skip').onclick = () => { if (locked)
-    return; const winner = active(); if (!winner)
-    return; winner.status = 'skipped'; save(); render(); toast('Participante omitido. Queda fuera de la ruleta. ¡Vamos con otro giro!'); };
+$('next').onclick = () => {
+    if (locked || busy || !resolveSelection(state, true)) return;
+    save();
+    render();
+    toast(prizeProgress(state).complete ? '¡Los dos premios tienen su ganador presente!' : 'Premio confirmado. ¡Vamos a sortear el otro!');
+};
+$('skip').onclick = () => {
+    if (locked || busy || !resolveSelection(state, false)) return;
+    save();
+    render();
+    toast(`Participante omitido. Volvé a girar para el premio ${prizeProgress(state).prize}.`);
+};
 for (const id of ['upload', 'replace'])
     $(id).onclick = () => { if (!locked && !busy && !active())
         $('file').click(); };
