@@ -2,6 +2,7 @@
 /dist/
 /.astro/
 /.logs/
+/.idea/
 .env
 .env.local
 .DS_Store

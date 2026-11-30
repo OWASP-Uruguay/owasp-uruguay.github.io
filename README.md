@@ -42,6 +42,16 @@ Lo que se cambia en `event.yaml`:
 - `time`: el horario, por ejemplo `"09:00 a 17:30"`. Vacío, se lee "Horario a confirmar".
 - `sections`: call for speakers (`cfs`), agenda, charlas, oradores, sponsors y FAQ. En `false` no se publican: no quedan ni en el HTML. Para verlas en local sin tocar el archivo, `npm run dev:all` (aparecen con un borde rojo punteado).
 
+### Sorteo de premios
+
+La ruleta está en `/owasp-meetup-plus-2026/sorteo/`, accesible desde el menú del evento. Usa el tema y las fuentes locales del sitio y tiene modo de pantalla completa para proyectar.
+
+Cargá un CSV de Eventbrite con las columnas de nombre, apellido (opcional), correo del asistente y asistencia/check-in. Revisá la selección de columnas al importar: solo entran las personas presentes; los correos repetidos cuentan una sola vez. La inscripción o una orden confirmada no cuentan como asistencia. Se reconocen encabezados habituales en español e inglés y se pueden elegir manualmente.
+
+Al girar, cada participante tiene la misma probabilidad. La persona seleccionada sale de la ruleta automáticamente: **Siguiente sorteo** conserva el premio y **Omitir participante · no está** la marca como ausente sin devolverla al grupo. Podés volver a cargar un CSV actualizado; las personas ya seleccionadas siguen excluidas. **Reiniciar sorteo** borra los datos locales después de confirmar.
+
+El CSV se procesa en el navegador: los correos no aparecen en pantalla ni se envían a un servidor. Se guardan solo nombres y hashes de los correos para reconocer duplicados y conservar el sorteo al recargar. El progreso es propio de ese navegador y origen; usá una sola pestaña para operar. Si otra pestaña cambia el sorteo, los controles se bloquean hasta recargar. El archivo real del evento debe incluir información de check-in; los valores desconocidos de asistencia se excluyen.
+
 ### Agenda y charlas
 
 La agenda (`agenda.yaml`) se publica con texto genérico: "Charla 1 ... Charla 6" con "TBD" y el panel sin panelistas. Los datos reales de cada charla están cargados en `talks.yaml` y se publican de a una:

@@ -154,3 +154,17 @@ test('ni tests ni configuración terminan publicados', () => {
   const all = readdirSync(dist, { recursive: true }) as string[];
   assert.deepEqual(all.filter((p) => /(^|\/)(tests?|scripts)(\/|$)|\.test\.|\.env|event\.yaml/.test(p)), []);
 });
+
+
+test('el sorteo usa el layout en español y está enlazado desde el evento', () => {
+  const route = 'owasp-meetup-plus-2026/sorteo/index.html';
+  const html = read(route);
+  assert.match(html, /lang="es-UY"/);
+  assert.match(html, /class="disclaimer"/);
+  assert.match(html, /id="ruleta"/);
+  assert.match(html, /Cargar CSV de Eventbrite/);
+  assert.match(html, /Omitir participante/);
+  assert.match(html, /type="file"/);
+  assert.match(read('owasp-meetup-plus-2026/index.html'), /href="\/owasp-meetup-plus-2026\/sorteo\/"/);
+  assert.ok(!html.includes('fonts.googleapis.com'), 'las fuentes deben ser locales');
+});
