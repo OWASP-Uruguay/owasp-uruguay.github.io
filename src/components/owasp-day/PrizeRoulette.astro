@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import avispa from '~/assets/brand/avispa-negra.svg';
 import logo from '~/assets/brand/owasp-uy.png';
 import '~/styles/prize-roulette.css';
+import { PRIZE_COUNT } from '~/lib/prize-draw';
 ---
 <div class="prize-roulette" id="ruleta">
 <div class="draw-toolbar">
@@ -22,12 +23,21 @@ import '~/styles/prize-roulette.css';
 </h1>
 <p>El sorteo del OWASP Meetup+ Uruguay 2026.</p>
 </section>
-<section class="prize-places" aria-label="Dos premios de igual importancia">
-  <div class="prize-places__intro"><h2>Dos premios. La misma oportunidad.</h2><p>Confirmamos cada premio cuando la persona está presente.</p></div>
+<section class="prize-catalog" aria-labelledby="prize-catalog-title">
+  <h2 id="prize-catalog-title">Premios para compartir</h2>
+  <p>La asignación de premios es independiente del orden del sorteo.</p>
+  <ul class="prize-catalog__list">
+    <li><strong>2</strong><span>entradas para LLM Day</span></li>
+    <li><strong>1</strong><span>suscripción de OWASP</span></li>
+    <li><strong>1</strong><span>badge de OWASP</span></li>
+  </ul>
+</section>
+<section class="prize-places" aria-label="Cuatro ganadores de igual importancia">
+  <div class="prize-places__intro"><h2>Cuatro ganadores. La misma oportunidad.</h2><p>Confirmamos cada ganador cuando la persona está presente.</p></div>
   <div class="prize-places__grid">
-    {[1, 2].map(number => (
+    {Array.from({ length: PRIZE_COUNT }, (_, index) => index + 1).map(number => (
       <article class="prize-place" id={`prize-${number}`}>
-        <h3>Premio {number}</h3>
+        <h3>Ganador {number}</h3>
         <p class="prize-place__name" id={`prize-${number}-name`}>Por sortear</p>
         <p class="prize-place__status" id={`prize-${number}-status`}>Pendiente</p>
       </article>
@@ -60,7 +70,7 @@ import '~/styles/prize-roulette.css';
 <button id="spin" class="primary" hidden>Girar la ruleta <span>↻</span>
 </button>
 <div id="winner-actions" hidden>
-<button id="next" class="primary">Está presente · confirmar premio</button>
+<button id="next" class="primary">Está presente · confirmar ganador</button>
 <button id="skip" class="secondary">Omitir participante · no está</button>
 </div>
 <button id="replace" class="text-button" hidden>Cargar CSV de Eventbrite</button>
@@ -72,7 +82,7 @@ import '~/styles/prize-roulette.css';
 <span>PARTICIPANTES</span>
 </div>
 <div>
-<b id="awarded">0 / 2</b>
+<b id="awarded">0 / {PRIZE_COUNT}</b>
 <span>CONFIRMADOS</span>
 </div>
 <div>
