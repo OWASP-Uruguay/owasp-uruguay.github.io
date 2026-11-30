@@ -44,7 +44,7 @@ Lo que se cambia en `event.yaml`:
 
 ### Sorteo de premios
 
-La ruleta está en `/owasp-meetup-plus-2026/sorteo/`, accesible desde el menú del evento. Usa el tema y las fuentes locales del sitio y tiene modo de pantalla completa para proyectar.
+La ruleta está en `/owasp-meetup-plus-2026/sorteo/`, accesible por su URL directa. Usa el tema y las fuentes locales del sitio y tiene modo de pantalla completa para proyectar.
 
 Cargá un CSV de Eventbrite con las columnas de nombre, apellido (opcional), correo del asistente y asistencia/check-in. Revisá la selección de columnas al importar: solo entran las personas presentes; los correos repetidos cuentan una sola vez. La inscripción o una orden confirmada no cuentan como asistencia. Se reconocen encabezados habituales en español e inglés y se pueden elegir manualmente.
 
