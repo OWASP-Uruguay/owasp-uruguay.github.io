@@ -57,7 +57,7 @@ export function detectColumns(headers) {
 }
 export function didAttend(value, header) {
     const s = normalize(value);
-    if (['yes', 'y', 'true', '1', 'attended', 'checked in', 'check in', 'si', 'asistio', 'presente'].includes(s))
+    if (['yes', 'y', 'true', '1', 'attended', 'checked in', 'check in', 'si', 'asistio', 'presente', 'acreditado'].includes(s))
         return true;
     if (/check in (date|time)|fecha de registro de entrada/.test(normalize(header))) {
         return /^\d{4}[-/]\d{1,2}[-/]\d{1,2}(?:[ T].*)?$/.test(value.trim()) || /^\d{1,2}[-/]\d{1,2}[-/]\d{2,4}(?:[ T,].*)?$/.test(value.trim());
