@@ -1,6 +1,6 @@
 import { randomIndex } from './prize-roulette.mjs';
 
-export const PRIZE_COUNT = 2;
+export const PRIZE_COUNT = 4;
 export interface Participant { id: string; name: string }
 export interface Selection extends Participant { status: 'selected' | 'won' | 'skipped' }
 export interface DrawState { pool: Participant[]; history: Selection[]; imported: boolean }

@@ -2,9 +2,9 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { prizeProgress, selectForPrize, resolveSelection, type DrawState } from '../../src/lib/prize-draw.ts';
 
-const makeState = (): DrawState => ({ imported: true, pool: Array.from({length: 6}, (_, i) => ({id: String(i), name: `Persona ${i}`})), history: [] });
+const makeState = (): DrawState => ({ imported: true, pool: Array.from({length: 8}, (_, i) => ({id: String(i), name: `Persona ${i}`})), history: [] });
 
-test('ambos premios requieren presencia; omitir conserva el premio y excluye al seleccionado', () => {
+test('los cuatro ganadores requieren presencia; omitir conserva el premio y excluye al seleccionado', () => {
   const state = makeState();
   assert.equal(prizeProgress(state).prize, 1);
   const absent = selectForPrize(state)!;
@@ -25,9 +25,19 @@ test('ambos premios requieren presencia; omitir conserva el premio y excluye al 
   const second = selectForPrize(state)!;
   assert.notEqual(second.id, first.id);
   resolveSelection(state, true);
+  assert.equal(prizeProgress(state).complete, false, 'dos ganadores todavía permiten sortear los otros dos');
+  assert.equal(prizeProgress(state).prize, 3);
+  for (let position = 3; position <= 4; position++) {
+    const winner = selectForPrize(state)!;
+    assert.ok(winner);
+    assert.ok(!prizeProgress(state).winners.some(person => person.id === winner.id));
+    resolveSelection(state, true);
+    assert.equal(prizeProgress(state).winners.length, position);
+  }
   assert.equal(prizeProgress(state).complete, true);
-  assert.equal(prizeProgress(state).winners.length, 2);
-  assert.equal(selectForPrize(state), null, 'no se permite un tercer premio');
+  assert.equal(prizeProgress(state).winners.length, 4);
+  assert.ok(state.pool.length > 0, 'la finalización no depende de agotar la lista');
+  assert.equal(selectForPrize(state), null, 'no se permite un quinto ganador');
   assert.equal(resolveSelection(state, true), false);
 });
 
@@ -50,4 +60,17 @@ test('sin participantes se conserva el premio pendiente para un CSV actualizado'
   assert.equal(selectForPrize(state), null);
   assert.equal(prizeProgress(state).complete, false);
   assert.equal(prizeProgress(state).prize, 1);
+});
+
+test('un sorteo guardado con dos ganadores continúa por el tercer lugar', () => {
+  const state = makeState();
+  for (let i = 0; i < 2; i++) {
+    selectForPrize(state);
+    resolveSelection(state, true);
+  }
+  const restored: DrawState = JSON.parse(JSON.stringify(state));
+  assert.deepEqual(prizeProgress(restored).winners, state.history);
+  assert.equal(prizeProgress(restored).prize, 3);
+  assert.equal(prizeProgress(restored).complete, false);
+  assert.ok(selectForPrize(restored));
 });
