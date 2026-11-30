@@ -103,7 +103,9 @@ magick mogrify -resize '1600x1600>' -quality 75 -strip *.jpg
 
 ## Publicación
 
-`.github/workflows/site.yml` corre tests y build en cada pull request, y en cada push a `main` (más una vez por día) también publica. La primera vez hay que poner **Settings → Pages → Source** en "GitHub Actions".
+`.github/workflows/pr.yml` valida cada pull request con tests unitarios, chequeo de tipos, build de producción y tests del sitio generado. El check se llama **Build y tests** y cancela la ejecución anterior si llega otro commit al mismo PR.
+
+`.github/workflows/site.yml` corre los mismos controles y publica en cada push a `main`, una vez por día o al ejecutarlo manualmente. La primera vez hay que poner **Settings → Pages → Source** en "GitHub Actions".
 
 ## Licencias
 

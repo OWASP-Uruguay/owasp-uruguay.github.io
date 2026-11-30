@@ -5,7 +5,6 @@ name: Sitio web
 on:
   push:
     branches: [main]
-  pull_request:
   workflow_dispatch:
   # Todos los días a las 06:00 de Montevideo: cierra el CFS, cambia la portada después del evento,
   # mueve eventos de "próximos" a "pasados".
@@ -16,8 +15,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.ref) || 'pages' }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -37,13 +36,11 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm run test:dist
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
 
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     permissions:
