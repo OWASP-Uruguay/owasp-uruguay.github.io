@@ -1,0 +1,135 @@
+/* Certificado de asistencia (/owasp-meetup-plus-2026/certificado/).
+   La hoja es A4 apaisada (297 × 210 mm). Todo adentro se mide en cqw (1/100 del ancho de la hoja),
+   así la vista previa y el papel tienen exactamente las mismas proporciones. */
+
+/* ---------- Herramienta (solo pantalla) ---------- */
+.cert-tool { padding-block: clamp(32px, 5vw, 72px) 32px; }
+.cert-tool .section-title { font-size: clamp(2rem, 1.2rem + 3vw, 3.4rem); }
+.cert-tool__lead { margin: 20px 0 32px; max-width: 70ch; color: #d6d6d6; }
+
+.cert-form {
+  display: grid; gap: 20px 28px;
+  grid-template-columns: minmax(0, 1.3fr) repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+.cert-form fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: 12px; }
+.cert-form legend, .cert-form label > span:first-child {
+  display: block; margin-bottom: 6px;
+  font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--c-grey);
+}
+.cert-form legend { margin-bottom: 12px; color: var(--c-yellow); }
+.cert-form input:not([type="checkbox"]), .cert-form textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid #3a3a3a; border-radius: 6px;
+  background: var(--c-ink-2); color: var(--c-white); font: inherit; font-size: 1rem;
+}
+.cert-form textarea { resize: vertical; min-height: 172px; line-height: 1.5; }
+.cert-form input:focus-visible, .cert-form textarea:focus-visible { border-color: var(--c-yellow); }
+.cert-form ::placeholder { color: #707070; }
+.cert-form__check { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; }
+.cert-form__check input { width: 20px; height: 20px; accent-color: var(--c-yellow); }
+.cert-form__check span { font-size: .95rem; }
+.cert-form__actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
+.cert-form__count { margin: 0; color: var(--c-grey); }
+@media (max-width: 1100px) { .cert-form { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .cert-form { grid-template-columns: 1fr; } }
+
+.cert-list {
+  display: grid; gap: 40px; justify-items: center;
+  width: min(1120px, 100% - 2 * var(--gutter)); margin: 24px auto clamp(56px, 8vw, 120px);
+}
+
+/* ---------- La hoja ---------- */
+.cert-frame { container-type: inline-size; width: 100%; }
+.cert {
+  --bg: var(--c-black); --fg: var(--c-white); --muted: var(--c-grey); --accent: var(--c-blue);
+  --name: var(--c-yellow); --sun: var(--c-white); --dot: #fff; --rule: #555;
+  position: relative; overflow: hidden;
+  width: 100cqw; aspect-ratio: 297 / 210;
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f-body); line-height: 1.35;
+  box-shadow: 0 0 0 1px #2a2a2a, 0 24px 60px rgba(0, 0, 0, .55);
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
+.cert--light {
+  --bg: var(--c-white); --fg: var(--c-black); --muted: #555; --accent: var(--c-blue-ink);
+  --name: var(--c-black); --sun: var(--c-yellow); --dot: var(--c-blue); --rule: #9a9a9a;
+}
+.cert p { margin: 0; }
+
+/* Arte: el mismo sistema del hero (círculo, cuarto azul, puntos) asomando por la derecha. */
+.cert__art { position: absolute; right: -9cqw; top: 7cqw; width: 42cqw; aspect-ratio: 1; }
+.cert__sun { position: absolute; inset: 0; border-radius: 50%; background: var(--sun); }
+.cert__quarter {
+  position: absolute; left: -4cqw; bottom: -5cqw; width: 15cqw; aspect-ratio: 1;
+  background: var(--c-blue); border-top-right-radius: 100%;
+}
+.cert__dots {
+  position: absolute; right: 9cqw; top: -5cqw; width: 12cqw; height: 6cqw;
+  background-image: radial-gradient(circle, var(--dot) .28cqw, transparent .34cqw); background-size: 1.6cqw 1.6cqw;
+}
+.cert__logo { position: absolute; left: 14%; top: 13%; width: 72%; height: auto; max-width: none; }
+
+.cert__body {
+  position: absolute; left: 7cqw; top: 6.4cqw; bottom: 5cqw; width: 52cqw;
+  display: flex; flex-direction: column;
+}
+.cert__eyebrow {
+  font-size: 1.05cqw; font-weight: 600; letter-spacing: var(--tracking-wide); text-transform: uppercase;
+}
+.cert__bar { display: block; width: 3.6cqw; height: .55cqw; margin: 1.6cqw 0 2.4cqw; background: var(--c-yellow); }
+.cert--light .cert__bar { background: var(--c-black); }
+.cert__title {
+  font-family: var(--f-display); font-weight: 900; letter-spacing: -0.035em; line-height: .98;
+  font-size: 5.8cqw; max-width: 9.5em;
+}
+.cert__title span { color: var(--accent); }
+.cert__lead { margin-top: 4.2cqw !important; font-size: 1.5cqw; color: var(--muted); }
+.cert__name {
+  --fit: 1;
+  margin-top: .6cqw !important; white-space: nowrap; overflow: visible;
+  font-family: var(--f-display); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15;
+  font-size: calc(4.3cqw * var(--fit)); color: var(--name);
+}
+.cert__name span { display: inline-block; }
+.cert__text { margin-top: 1.8cqw !important; font-size: 1.42cqw; line-height: 1.6; }
+.cert__text strong { font-weight: 800; }
+.cert__facts {
+  display: flex; gap: 1.4cqw; margin-top: 2.2cqw !important;
+  font-family: var(--f-cond); font-weight: 400; text-transform: uppercase; letter-spacing: .14em;
+  font-size: 1.25cqw; color: var(--accent);
+}
+.cert__facts span + span::before { content: "·"; margin-right: 1.4cqw; color: var(--muted); }
+
+.cert__foot { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 3cqw; }
+.cert__signs { display: flex; gap: 3.2cqw; }
+.cert__sign {
+  display: flex; flex-direction: column; justify-content: flex-end;
+  width: 19cqw; min-height: 5.6cqw;
+}
+.cert__sign strong { font-size: 1.2cqw; font-weight: 700; }
+.cert__sign strong:empty { display: none; }
+.cert__sign span { font-size: 1cqw; color: var(--muted); }
+/* La línea de firma queda arriba del nombre, con espacio libre para firmar encima. */
+.cert__sign::before { content: ""; display: block; margin-top: auto; margin-bottom: .8cqw; border-top: .12cqw solid var(--rule); }
+
+.cert__seal { display: flex; align-items: center; gap: 1cqw; }
+.cert__seal img { width: 5cqw; height: 5cqw; }
+.cert__seal span {
+  font-family: var(--f-display); font-weight: 900; letter-spacing: -0.03em; line-height: .9; font-size: 1.55cqw;
+}
+.cert__seal b { color: var(--accent); font-size: .74em; letter-spacing: -0.01em; text-transform: uppercase; }
+.cert__code {
+  position: absolute; left: 0; bottom: -2.8cqw;
+  font-family: var(--f-cond); font-size: .95cqw; letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ---------- Impresión: solo las hojas, una por página ---------- */
+@page { size: A4 landscape; margin: 0; }
+@media print {
+  html, body { background: #fff !important; margin: 0; padding: 0; }
+  body > :not(main), main > :not(.cert-list) { display: none !important; }
+  .cert-list { display: block; width: 297mm; margin: 0; }
+  .cert-frame { width: 297mm; height: 210mm; break-after: page; page-break-after: always; overflow: hidden; }
+  .cert-frame:last-of-type { break-after: auto; page-break-after: auto; }
+  .cert { box-shadow: none; }
+}

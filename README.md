@@ -52,6 +52,14 @@ Hay cuatro lugares visibles para ganadores de igual importancia. La lista de pre
 
 El CSV se procesa en el navegador: los correos no aparecen en pantalla ni se envían a un servidor. Se guardan solo nombres y hashes de los correos para reconocer duplicados y conservar el sorteo al recargar. El progreso es propio de ese navegador y origen; usá una sola pestaña para operar. Si otra pestaña cambia el sorteo, los controles se bloquean hasta recargar. El archivo real del evento debe incluir información de check-in; los valores desconocidos de asistencia se excluyen.
 
+### Certificado de asistencia
+
+La plantilla está en `/owasp-meetup-plus-2026/certificado/`, accesible por su URL directa (no se indexa). Toma el nombre, la fecha, el horario y la sede de `event.yaml`.
+
+Escribí los nombres, uno por línea, y las firmas (nombre y rol, hasta dos). **Imprimir o guardar PDF** saca una hoja A4 apaisada por persona: en el diálogo elegí «Guardar como PDF», márgenes «Ninguno» y gráficos de fondo activados. Hay una opción de fondo claro para imprimir en papel y un prefijo opcional para numerar los certificados (`OMU26-001`, `OMU26-002`...).
+
+Los datos se procesan en el navegador y no se guardan. Se pueden pasar por la URL para mandar un link por persona: `?nombre=Ana%20Pérez&firma1=...&rol1=...&firma2=...&rol2=...&codigo=OMU26&tema=claro`.
+
 ### Agenda y charlas
 
 La agenda (`agenda.yaml`) se publica con texto genérico: "Charla 1 ... Charla 6" con "TBD" y el panel sin panelistas. Los datos reales de cada charla están cargados en `talks.yaml` y se publican de a una:

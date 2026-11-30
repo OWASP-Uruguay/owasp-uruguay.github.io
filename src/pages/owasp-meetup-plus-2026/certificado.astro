@@ -1,0 +1,184 @@
+---
+// Certificado de asistencia del OWASP Meetup+ 2026: plantilla A4 apaisada para imprimir o guardar como PDF.
+// Los datos del evento salen de event.yaml; los nombres y firmas se completan en el navegador
+// (no se guardan ni se envían). Acepta ?nombre=...&nombre=...&firma1=...&rol1=...&firma2=...&rol2=...&codigo=...&tema=claro
+import { getEntry } from 'astro:content';
+import Base from '~/layouts/Base.astro';
+import avispa from '~/assets/brand/avispa-negra.svg';
+import logo from '~/assets/brand/owasp-uy.png';
+import { getImage } from 'astro:assets';
+import { longDate } from '~/components/owasp-day/format';
+import { url } from '~/lib/events';
+import '~/styles/chapter.css';
+import '~/styles/owasp-day.css';
+import '~/styles/certificate.css';
+
+const entry = await getEntry('owaspDay', 'event');
+if (!entry) throw new Error('Falta src/content/owasp-day-2026/event.yaml');
+const event = entry.data;
+const [y, m, d] = event.date.split('-');
+const seal = await getImage({ src: logo, width: 160, height: 160 });
+
+const links = [
+  { label: 'Volver al evento', href: url('/owasp-meetup-plus-2026/') },
+  { label: 'Certificado', href: '#certificado' },
+];
+---
+<Base
+  title={`Certificado de asistencia · ${event.title}`}
+  description={`Plantilla del certificado de asistencia al ${event.title}.`}
+  variant="owasp-day"
+  eventBar={{ title: 'OWASP Meetup+ 2026', items: links }}
+  eventNav={links}
+  noindex
+>
+  <section class="cert-tool container" aria-labelledby="cert-tool-title">
+    <p class="eyebrow">Capítulo OWASP Uruguay</p>
+    <span class="bar" aria-hidden="true"></span>
+    <h1 class="section-title" id="cert-tool-title">Certificado de <span class="hl-blue">asistencia</span></h1>
+    <p class="cert-tool__lead">
+      Escribí los nombres, uno por línea, y usá <strong>Imprimir o guardar PDF</strong>: sale una hoja A4 apaisada por persona.
+      En el diálogo de impresión elegí «Guardar como PDF», sin márgenes y con gráficos de fondo activados.
+      Los datos quedan en este navegador: no se guardan ni se envían.
+    </p>
+
+    <form class="cert-form" id="cert-form">
+      <label class="cert-form__names">
+        <span>Personas (una por línea)</span>
+        <textarea name="nombre" rows="5" placeholder="Nombre Apellido" autocomplete="off" spellcheck="false"></textarea>
+      </label>
+      <fieldset>
+        <legend>Firma 1</legend>
+        <label><span>Nombre</span><input name="firma1" autocomplete="off"></label>
+        <label><span>Rol</span><input name="rol1" placeholder="Chapter Leader, OWASP Uruguay" autocomplete="off"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Firma 2 (opcional)</legend>
+        <label><span>Nombre</span><input name="firma2" autocomplete="off"></label>
+        <label><span>Rol</span><input name="rol2" placeholder="Chapter Leader, OWASP Uruguay" autocomplete="off"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Opciones</legend>
+        <label><span>Prefijo de código (opcional)</span><input name="codigo" placeholder="OMU26" autocomplete="off"></label>
+        <label class="cert-form__check"><input type="checkbox" name="tema" value="claro"> <span>Fondo claro (ahorra tinta)</span></label>
+      </fieldset>
+      <div class="cert-form__actions">
+        <button class="btn btn--yellow" type="button" id="cert-print">Imprimir o guardar PDF</button>
+        <p class="cert-form__count" id="cert-count" aria-live="polite">1 certificado</p>
+      </div>
+    </form>
+  </section>
+
+  <div class="cert-list" id="certificado">
+    <template id="cert-template">
+      <div class="cert-frame">
+        <article class="cert">
+          <div class="cert__art" aria-hidden="true">
+            <span class="cert__sun"></span>
+            <span class="cert__quarter"></span>
+            <span class="cert__dots"></span>
+            <img class="cert__logo" src={avispa.src} alt="">
+          </div>
+          <div class="cert__body">
+            <p class="cert__eyebrow">Capítulo OWASP Uruguay</p>
+            <span class="cert__bar"></span>
+            <h2 class="cert__title">Certificado de <span>asistencia</span></h2>
+            <p class="cert__lead">Se certifica que</p>
+            <p class="cert__name"><span data-field="name">Nombre Apellido</span></p>
+            <p class="cert__text">
+              asistió al <strong>{event.title}</strong>, una jornada abierta y gratuita sobre ciberseguridad,
+              realizada el {longDate(event.date).replace(',', '')} en el {event.venue.name}, {event.venue.place}, Montevideo.
+            </p>
+            <p class="cert__facts">
+              <span>Montevideo</span><span>{d}.{m}.{y}</span>{event.time && <span>{event.time}</span>}
+            </p>
+            <div class="cert__foot">
+              <div class="cert__signs" data-field="signs"></div>
+              <div class="cert__seal">
+                <img src={seal.src} alt="OWASP Uruguay" width="160" height="160">
+                <span>OWASP<br><b>Uruguay</b></span>
+              </div>
+            </div>
+            <p class="cert__code" data-field="code"></p>
+          </div>
+        </article>
+      </div>
+    </template>
+  </div>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#cert-form')!;
+  const list = document.querySelector<HTMLElement>('#certificado')!;
+  const tpl = document.querySelector<HTMLTemplateElement>('#cert-template')!;
+  const count = document.querySelector<HTMLElement>('#cert-count')!;
+  const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
+  const PLACEHOLDER = 'Nombre Apellido';
+  const DEFAULT_ROLE = 'Chapter Leader, OWASP Uruguay';
+
+  // Valores iniciales desde la URL: sirve para mandar un link por persona.
+  const params = new URLSearchParams(location.search);
+  field('nombre').value = params.getAll('nombre').join('\n');
+  for (const k of ['firma1', 'rol1', 'firma2', 'rol2', 'codigo']) field(k).value = params.get(k) ?? '';
+  (field('tema') as HTMLInputElement).checked = params.get('tema') === 'claro';
+
+  function signBlock(name: string, role: string) {
+    const div = document.createElement('div');
+    div.className = 'cert__sign';
+    const n = document.createElement('strong');
+    n.textContent = name;
+    const r = document.createElement('span');
+    r.textContent = role || DEFAULT_ROLE;
+    div.append(n, r);
+    return div;
+  }
+
+  // El nombre va en una línea: si no entra, se achica (en em, así vale igual en pantalla y en papel).
+  function fit(el: HTMLElement) {
+    const box = el.parentElement!;
+    box.style.setProperty('--fit', '1');
+    const ratio = box.clientWidth / el.scrollWidth;
+    if (ratio < 1) box.style.setProperty('--fit', String(Math.max(ratio * 0.98, 0.45)));
+  }
+
+  function render() {
+    const names = field('nombre').value.split('\n').map((s) => s.trim()).filter(Boolean);
+    const shown = names.length ? names : [PLACEHOLDER];
+    const prefix = field('codigo').value.trim();
+    const signers = ([['firma1', 'rol1'], ['firma2', 'rol2']] as const)
+      .map(([n, r]) => [field(n).value.trim(), field(r).value.trim()] as const)
+      .filter(([n]) => n);
+    const light = (field('tema') as HTMLInputElement).checked;
+
+    list.querySelectorAll('.cert-frame').forEach((el) => el.remove());
+    shown.forEach((name, i) => {
+      const node = tpl.content.cloneNode(true) as DocumentFragment;
+      const cert = node.querySelector<HTMLElement>('.cert')!;
+      cert.classList.toggle('cert--light', light);
+      cert.querySelector<HTMLElement>('[data-field="name"]')!.textContent = name;
+      cert.querySelector<HTMLElement>('[data-field="code"]')!.textContent =
+        prefix ? `Certificado N.º ${prefix}-${String(i + 1).padStart(3, '0')}` : '';
+      const signs = cert.querySelector<HTMLElement>('[data-field="signs"]')!;
+      if (signers.length) signers.forEach(([n, r]) => signs.append(signBlock(n, r)));
+      else signs.append(signBlock('', 'Capítulo OWASP Uruguay'));
+      list.append(node);
+    });
+    list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit);
+    count.textContent = `${shown.length} ${shown.length === 1 ? 'certificado' : 'certificados'}`;
+
+    const q = new URLSearchParams();
+    names.forEach((n) => q.append('nombre', n));
+    for (const k of ['firma1', 'rol1', 'firma2', 'rol2', 'codigo']) if (field(k).value.trim()) q.set(k, field(k).value.trim());
+    if (light) q.set('tema', 'claro');
+    history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  document.querySelector('#cert-print')!.addEventListener('click', () => window.print());
+  // Al imprimir cambia el ancho de la hoja: se recalcula el ajuste del nombre.
+  window.addEventListener('beforeprint', () => list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit));
+  window.addEventListener('resize', () => list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit));
+  document.fonts?.ready.then(() => list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit));
+  render();
+</script>

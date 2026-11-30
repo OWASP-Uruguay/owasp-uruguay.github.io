@@ -154,3 +154,11 @@ test('ni tests ni configuración terminan publicados', () => {
   const all = readdirSync(dist, { recursive: true }) as string[];
   assert.deepEqual(all.filter((p) => /(^|\/)(tests?|scripts)(\/|$)|\.test\.|\.env|event\.yaml/.test(p)), []);
 });
+
+test('el certificado de asistencia existe, no se indexa y toma los datos de event.yaml', () => {
+  const html = read('owasp-meetup-plus-2026/certificado/index.html');
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  assert.ok(html.includes('id="cert-template"'), 'falta la plantilla');
+  assert.ok(html.includes(esc(event.title)), 'falta el nombre del evento');
+  assert.ok(html.includes(esc(event.venue.name)), 'falta la sede');
+});
