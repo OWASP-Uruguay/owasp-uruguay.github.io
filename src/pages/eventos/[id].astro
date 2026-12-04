@@ -2,7 +2,7 @@
 // Página de un evento: datos, contenido, charlas, materiales, fotos y navegación entre eventos.
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
-import Page from '~/components/chapter/Page.astro';
+import Base from '~/layouts/Base.astro';
 import Arrow from '~/components/Arrow.astro';
 import TalkList from '~/components/chapter/TalkList.astro';
 import SponsorList from '~/components/chapter/SponsorList.astro';
@@ -15,14 +15,8 @@ import {
 
 export async function getStaticPaths() {
   const all = await getEvents();
-  // Los eventos con página propia (data.page) no generan /eventos/<id>/.
-  return all
-    .filter((e) => !e.data.page)
-    .map((entry) => {
-      const i = all.indexOf(entry);
-      // La lista está ordenada de más nuevo a más viejo.
-      return { params: { id: entry.id }, props: { entry, newer: all[i - 1], older: all[i + 1] } };
-    });
+  // La lista está ordenada de más nuevo a más viejo.
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, newer: all[i - 1], older: all[i + 1] } }));
 }
 
 interface Props { entry: EventEntry; newer?: EventEntry; older?: EventEntry }
@@ -38,7 +32,7 @@ const og = cover ? await getImage({ src: cover, width: 1200, height: 630, fit: '
 const ogImage = og ? new URL(og.src, Astro.site).href : undefined;
 const hasBody = Boolean(entry.body?.trim());
 ---
-<Page title={title} description={summary} image={ogImage}>
+<Base title={title} description={summary} image={ogImage}>
   <section class="ev-head" aria-labelledby="ev-title">
     <div class="ev-head__art" aria-hidden="true">
       <span class="ev-head__sun"></span>
@@ -170,4 +164,4 @@ const hasBody = Boolean(entry.body?.trim());
       ) : <span></span>}
     </div>
   </nav>
-</Page>
+</Base>

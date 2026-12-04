@@ -26,7 +26,7 @@ jobs:
           cache: npm
       - name: Sin variables de prueba
         run: |
-          if [ -n "${SHOW_HIDDEN}${NOW}" ]; then echo "SHOW_HIDDEN o NOW están definidas"; exit 1; fi
+          if [ -n "${NOW}" ]; then echo "NOW está definida"; exit 1; fi
       - name: Instalar dependencias
         run: npm ci
       - name: Tests unitarios

@@ -33,13 +33,7 @@ export const joinLinks = {
   codeOfConduct: 'https://owasp.org/policy/code-of-conduct',
 };
 
-// Ítem del menú. `mobileOnly` lo oculta en escritorio.
-export interface NavItem { label: string; href: string; mobileOnly?: boolean }
-export interface Cta { label: string; href?: string; ariaLabel?: string; disabled?: boolean }
-// Barra propia de la página de un evento: sus secciones y su botón, separados del menú del sitio.
-export interface EventBar { title: string; items: NavItem[]; cta?: Cta }
-
-// Menú del sitio. El evento vigente no va acá: aparece como aviso aparte (ver Header.astro).
-export const nav: NavItem[] = [
+// Menú del sitio.
+export const nav = [
   { label: 'Eventos', href: '/eventos/' },
 ];

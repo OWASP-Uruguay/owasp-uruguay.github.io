@@ -95,7 +95,7 @@ export function formatDate(entry: EventEntry, style: 'long' | 'short' = 'long') 
 }
 
 export function eventHref(entry: EventEntry) {
-  return url(entry.data.page ?? `/eventos/${entry.id}/`);
+  return url(`/eventos/${entry.id}/`);
 }
 
 // Todas las rutas internas pasan por url() para respetar el base de GitHub Pages.

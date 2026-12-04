@@ -1,10 +1,10 @@
 ---
 // Página 404 (GitHub Pages la sirve para cualquier ruta inexistente).
-import Page from '~/components/chapter/Page.astro';
+import Base from '~/layouts/Base.astro';
 import Arrow from '~/components/Arrow.astro';
 import { url } from '~/lib/events';
 ---
-<Page title="Página no encontrada" description="La página que buscás no existe o cambió de lugar." noindex>
+<Base title="Página no encontrada" description="La página que buscás no existe o cambió de lugar." noindex>
   <section class="nf" aria-labelledby="nf-title">
     <span class="nf__corner" aria-hidden="true"></span>
     <span class="nf__dots" aria-hidden="true"></span>
@@ -22,4 +22,4 @@ import { url } from '~/lib/events';
       </div>
     </div>
   </section>
-</Page>
+</Base>

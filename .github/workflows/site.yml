@@ -6,8 +6,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Todos los días a las 06:00 de Montevideo: cierra el CFS, cambia la portada después del evento,
-  # mueve eventos de "próximos" a "pasados".
+  # Todos los días a las 06:00 de Montevideo: mueve eventos de "próximos" a "pasados"
+  # y actualiza la portada.
   schedule:
     - cron: '0 9 * * *'
 
@@ -27,10 +27,10 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      # Las variables de prueba nunca llegan a producción.
+      # La variable de prueba nunca llega a producción.
       - name: Sin variables de prueba
         run: |
-          if [ -n "${SHOW_HIDDEN}${NOW}" ]; then echo "SHOW_HIDDEN o NOW están definidas"; exit 1; fi
+          if [ -n "${NOW}" ]; then echo "NOW está definida"; exit 1; fi
       - run: npm ci
       - run: npm run test:unit
       - run: npm run check

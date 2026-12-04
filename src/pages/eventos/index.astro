@@ -1,6 +1,6 @@
 ---
 // Archivo de eventos: próximos primero, luego por año (desc), con índice de años y filtro por tipo.
-import Page from '~/components/chapter/Page.astro';
+import Base from '~/layouts/Base.astro';
 import PageHead from '~/components/chapter/PageHead.astro';
 import EventGrid from '~/components/chapter/EventGrid.astro';
 import JoinBand from '~/components/chapter/JoinBand.astro';
@@ -22,7 +22,7 @@ const groups = [
 const kinds = (Object.keys(kindLabel) as EventEntry['data']['kind'][]).filter((k) => events.some((e) => e.data.kind === k));
 const count = (n: number) => `${n} ${n === 1 ? 'evento' : 'eventos'}`;
 ---
-<Page title="Eventos" description={`Todos los eventos de OWASP Uruguay desde ${chapter.founded}: meetups, talleres, conferencias y jornadas de colaboración, con charlas, materiales y fotos.`}>
+<Base title="Eventos" description={`Todos los eventos de OWASP Uruguay desde ${chapter.founded}: meetups, talleres, conferencias y jornadas de colaboración, con charlas, materiales y fotos.`}>
   <PageHead eyebrow="Archivo" title="Eventos" shapes="corner"
     intro={`Meetups, talleres, conferencias y jornadas de colaboración desde ${chapter.founded}. Cada evento tiene sus charlas, materiales y fotos.`} />
 
@@ -60,7 +60,7 @@ const count = (n: number) => `${n} ${n === 1 ? 'evento' : 'eventos'}`;
   </section>
 
   <JoinBand title="¿Querés dar una charla?" />
-</Page>
+</Base>
 
 <script>
   // Filtro por tipo (mejora progresiva: sin JS se ven todos los eventos).

@@ -4,11 +4,8 @@ import SocialIcon from './SocialIcon.astro';
 import { url } from '~/lib/events';
 import { chapter, disclaimer, social, joinLinks, nav } from '~/data/site';
 
-interface Props {
-  photoCredit?: boolean;
-  eventNav?: { label: string; href: string }[];   // página del evento: anclas a sus secciones
-}
-const { photoCredit = false, eventNav = [] } = Astro.props;
+interface Props { photoCredit?: boolean }
+const { photoCredit = false } = Astro.props;
 ---
 <footer class="site-footer">
   <div class="container site-footer__grid">
@@ -17,11 +14,9 @@ const { photoCredit = false, eventNav = [] } = Astro.props;
       <p>{chapter.tagline}</p>
     </div>
     <nav class="site-footer__nav" aria-label="Pie de página">
-      <p class="site-footer__heading">{eventNav.length > 0 ? 'Evento' : 'Sitio'}</p>
+      <p class="site-footer__heading">Sitio</p>
       <ul>
-        {eventNav.length > 0
-          ? eventNav.map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)
-          : [{ label: 'Inicio', href: '/' }, { label: 'OWASP Meetup+ 2026', href: '/owasp-meetup-plus-2026/' }, ...nav].map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
+        {[{ label: 'Inicio', href: '/' }, ...nav].map((item) => <li><a href={url(item.href)}>{item.label}</a></li>)}
       </ul>
     </nav>
     <div class="site-footer__nav">
