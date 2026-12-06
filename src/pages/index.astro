@@ -3,6 +3,7 @@
 //   Próximo evento: los próximos con `featured` (o el más cercano) en la banda amarilla.
 //   Último evento: el último `featured` que ya pasó (o el último evento), con su portada y fotos.
 //   Recientes: los siguientes seis eventos pasados.
+//   Videos: los últimos del canal de YouTube (src/lib/youtube.ts).
 import { Image } from 'astro:assets';
 import Base from '~/layouts/Base.astro';
 import Arrow from '~/components/Arrow.astro';
@@ -10,9 +11,10 @@ import EventGrid from '~/components/chapter/EventGrid.astro';
 import JoinBand from '~/components/chapter/JoinBand.astro';
 import Conduct from '~/components/chapter/Conduct.astro';
 import heroSalvo from '~/assets/hero-salvo.webp';
-import { chapter } from '~/data/site';
+import { chapter, social } from '~/data/site';
 import { getEvents, isUpcoming, eventHref, eventCover, eventPhotos, formatDate, kindLabel, url } from '~/lib/events';
 import { NOW } from '~/lib/env';
+import { latestVideos } from '~/lib/youtube';
 
 const events = await getEvents();
 const upcoming = events.filter((e) => isUpcoming(e)).reverse();          // el más cercano primero
@@ -23,6 +25,9 @@ const nextOthers = upcoming.filter((e) => !band.includes(e));
 const last = past.find((e) => e.data.featured) ?? past[0];
 const recent = past.filter((e) => e !== last).slice(0, 6);
 
+const videos = await latestVideos(chapter.youtubeChannelId);
+const youtube = social.find((s) => s.icon === 'youtube')!.url;
+const dayFmt = new Intl.DateTimeFormat('es-UY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Montevideo' });
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 const lastCover = last && eventCover(last);
 const lastPhotos = last ? eventPhotos(last.id) : [];
@@ -36,7 +41,6 @@ const stats = [
   { n: NOW.getFullYear() - chapter.founded, label: 'años' },
   { n: past.length, label: 'eventos' },
   { n: past.reduce((n, e) => n + e.data.talks.length, 0), label: 'charlas' },
-  { n: past.reduce((n, e) => n + eventPhotos(e.id).length, 0), label: 'fotos' },
 ];
 ---
 <Base title="OWASP Uruguay" description={`${chapter.tagline} Meetups, talleres y conferencias desde ${chapter.founded}.`} photoCredit>
@@ -167,6 +171,35 @@ const stats = [
       </ul>
     </div>
   </section>
+
+  {videos.length > 0 && (
+    <section class="section section--dark" aria-labelledby="videos-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Videos</p>
+            <span class="bar" aria-hidden="true"></span>
+            <h2 class="section-title" id="videos-title">Mirá las <span class="hl-blue">charlas</span></h2>
+          </div>
+          <a class="link-arrow" href={youtube} rel="noopener">Ver el canal de YouTube</a>
+        </div>
+        <ul class="ev-grid" role="list">
+          {videos.map((v) => (
+            <li>
+              <article class="ev-card">
+                <div class="ev-card__media">
+                  <Image src={v.thumb} alt="" width={480} height={270} fit="cover" />
+                  <span class="ev-card__chip">YouTube</span>
+                </div>
+                <p class="ev-card__date"><time datetime={v.date.toLocaleDateString('en-CA', { timeZone: 'America/Montevideo' })}>{dayFmt.format(v.date)}</time></p>
+                <h3 class="ev-card__title"><a href={v.url} rel="noopener">{v.title}</a></h3>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <Conduct />
 

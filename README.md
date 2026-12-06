@@ -34,7 +34,8 @@ Se arma sola con los eventos de `src/content/events/`: al agregar un evento o cu
 - **Próximo evento**: los próximos con `featured: true`, en la banda amarilla. Si no hay ninguno, el próximo más cercano.
 - **Último evento**: el último con `featured: true` que ya pasó (si no hay, el último evento), con su portada, la cantidad de charlas y fotos y su primer enlace (por ejemplo, las presentaciones). Así el último evento grande queda destacado todo el año, hasta que pase el siguiente.
 - **Eventos recientes**: los seis eventos pasados que siguen.
-- **El capítulo**: texto fijo y números (años, eventos, charlas y fotos) que salen del archivo.
+- **El capítulo**: texto fijo y números (años, eventos y charlas) que salen del archivo.
+- **Videos**: los tres últimos del [canal de YouTube](https://www.youtube.com/@owasp_uy), leídos de su feed al compilar (`src/lib/youtube.ts`). Las miniaturas se bajan y se sirven desde el sitio. Si YouTube no responde, la sección no aparece y el build sigue.
 - **Código de conducta** y **Sumate**.
 
 El OWASP Meetup+ 2026 está en `/eventos/2026-11-30-owasp-meetup-plus-2026/`. Las rutas que se compartieron antes del evento (`/owasp-meetup-plus-2026/` y `/owasp-day-2026/`) redirigen ahí.

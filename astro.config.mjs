@@ -30,6 +30,8 @@ export default defineConfig({
   // Rutas que se compartieron del OWASP Meetup+ 2026 (antes OWASP Day): llevan a su página en el archivo.
   redirects: Object.fromEntries(['/owasp-meetup-plus-2026/', '/owasp-day-2026/']
     .map((from) => [from, `${prefix}/eventos/2026-11-30-owasp-meetup-plus-2026/`])),
+  // Miniaturas de YouTube de la portada: se bajan al compilar y se sirven desde el sitio.
+  image: { domains: ['i.ytimg.com'] },
   markdown: { processor: markdownProcessor },
   integrations: [mdx()],
 });

@@ -4,6 +4,7 @@ export const chapter = {
   founded: 2010,
   tagline: 'Eventos, charlas y fotos del capítulo uruguayo de OWASP.',
   owaspPage: 'https://owasp.org/chapters/uruguay',
+  youtubeChannelId: 'UC0-Z2Mufb062rREkmmEHTHQ',   // @owasp_uy: sus últimos videos van a la portada
 };
 
 // Texto del aviso de sitio no oficial (barra superior y pie).

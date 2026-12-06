@@ -91,9 +91,8 @@ const hasBody = Boolean(entry.body?.trim());
           )}
           {talks.length > 0 && (
             <section class="ev-block" aria-labelledby="charlas-title">
-              <p class="eyebrow">Programa</p>
+              <h2 class="eyebrow" id="charlas-title">Programa</h2>
               <span class="bar" aria-hidden="true"></span>
-              <h2 class="ev-block__title" id="charlas-title">{talks.length === 1 ? 'Charla' : 'Charlas'}</h2>
               <TalkList talks={talks} />
             </section>
           )}
@@ -121,9 +120,8 @@ const hasBody = Boolean(entry.body?.trim());
   {sponsors.length > 0 && (
     <section class="section section--light ev-sponsors-section" aria-labelledby="sponsors-title">
       <div class="container">
-        <p class="eyebrow">Gracias</p>
+        <h2 class="eyebrow" id="sponsors-title">Gracias</h2>
         <span class="bar" aria-hidden="true"></span>
-        <h2 class="section-title" id="sponsors-title">Sponsors</h2>
         <SponsorList sponsors={sponsors} />
       </div>
     </section>
@@ -134,9 +132,8 @@ const hasBody = Boolean(entry.body?.trim());
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Galería</p>
+            <h2 class="eyebrow" id="fotos-title">Galería</h2>
             <span class="bar" aria-hidden="true"></span>
-            <h2 class="section-title" id="fotos-title">Fotos</h2>
           </div>
           <p class="section-head__note">{photos.length} {photos.length === 1 ? 'foto' : 'fotos'}. Tocá una para verla en grande.</p>
         </div>
