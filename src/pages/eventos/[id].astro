@@ -2,7 +2,7 @@
 // Página de un evento: datos, contenido, charlas, materiales, fotos y navegación entre eventos.
 import { Image, getImage } from 'astro:assets';
 import { render } from 'astro:content';
-import Page from '~/components/chapter/Page.astro';
+import Base from '~/layouts/Base.astro';
 import Arrow from '~/components/Arrow.astro';
 import TalkList from '~/components/chapter/TalkList.astro';
 import SponsorList from '~/components/chapter/SponsorList.astro';
@@ -15,19 +15,13 @@ import {
 
 export async function getStaticPaths() {
   const all = await getEvents();
-  // Los eventos con página propia (data.page) no generan /eventos/<id>/.
-  return all
-    .filter((e) => !e.data.page)
-    .map((entry) => {
-      const i = all.indexOf(entry);
-      // La lista está ordenada de más nuevo a más viejo.
-      return { params: { id: entry.id }, props: { entry, newer: all[i - 1], older: all[i + 1] } };
-    });
+  // La lista está ordenada de más nuevo a más viejo.
+  return all.map((entry, i) => ({ params: { id: entry.id }, props: { entry, newer: all[i - 1], older: all[i + 1] } }));
 }
 
 interface Props { entry: EventEntry; newer?: EventEntry; older?: EventEntry }
 const { entry, newer, older } = Astro.props;
-const { title, summary, kind, date, venue, online, links, talks, people, sponsors } = entry.data;
+const { title, summary, kind, date, venue, online, links, talks, people, sponsors, album } = entry.data;
 const { Content } = await render(entry);
 const photos = eventPhotos(entry.id);
 const files = eventAttachments(entry);
@@ -38,7 +32,7 @@ const og = cover ? await getImage({ src: cover, width: 1200, height: 630, fit: '
 const ogImage = og ? new URL(og.src, Astro.site).href : undefined;
 const hasBody = Boolean(entry.body?.trim());
 ---
-<Page title={title} description={summary} image={ogImage}>
+<Base title={title} description={summary} image={ogImage}>
   <section class="ev-head" aria-labelledby="ev-title">
     <div class="ev-head__art" aria-hidden="true">
       <span class="ev-head__sun"></span>
@@ -97,9 +91,8 @@ const hasBody = Boolean(entry.body?.trim());
           )}
           {talks.length > 0 && (
             <section class="ev-block" aria-labelledby="charlas-title">
-              <p class="eyebrow">Programa</p>
+              <h2 class="eyebrow" id="charlas-title">Programa</h2>
               <span class="bar" aria-hidden="true"></span>
-              <h2 class="ev-block__title" id="charlas-title">{talks.length === 1 ? 'Charla' : 'Charlas'}</h2>
               <TalkList talks={talks} />
             </section>
           )}
@@ -127,9 +120,8 @@ const hasBody = Boolean(entry.body?.trim());
   {sponsors.length > 0 && (
     <section class="section section--light ev-sponsors-section" aria-labelledby="sponsors-title">
       <div class="container">
-        <p class="eyebrow">Gracias</p>
+        <h2 class="eyebrow" id="sponsors-title">Gracias</h2>
         <span class="bar" aria-hidden="true"></span>
-        <h2 class="section-title" id="sponsors-title">Sponsors</h2>
         <SponsorList sponsors={sponsors} />
       </div>
     </section>
@@ -140,11 +132,13 @@ const hasBody = Boolean(entry.body?.trim());
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Galería</p>
+            <h2 class="eyebrow" id="fotos-title">Galería</h2>
             <span class="bar" aria-hidden="true"></span>
-            <h2 class="section-title" id="fotos-title">Fotos</h2>
           </div>
-          <p class="section-head__note">{photos.length} {photos.length === 1 ? 'foto' : 'fotos'}. Tocá una para verla en grande.</p>
+          <p class="section-head__note">
+            {album ? `Una selección de ${photos.length} fotos.` : `${photos.length} ${photos.length === 1 ? 'foto' : 'fotos'}.`} Tocá una para verla en grande.
+            {album && <><br /><a class="link-arrow" href={album} rel="noopener">Todas las fotos del evento</a></>}
+          </p>
         </div>
         <Gallery photos={photos} title={title} />
       </div>
@@ -170,4 +164,4 @@ const hasBody = Boolean(entry.body?.trim());
       ) : <span></span>}
     </div>
   </nav>
-</Page>
+</Base>

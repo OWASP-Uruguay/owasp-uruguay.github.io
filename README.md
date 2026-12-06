@@ -1,6 +1,6 @@
 # Eventos de OWASP Uruguay
 
-Sitio comunitario de eventos del capítulo OWASP Uruguay: el OWASP Meetup+ 2026 y el archivo de meetups, conferencias y talleres desde 2010, con charlas, materiales y fotos. No es el sitio oficial del capítulo, que está en https://owasp.org/chapters/uruguay.
+Sitio comunitario de eventos del capítulo OWASP Uruguay: el archivo de meetups, conferencias y talleres desde 2010, con charlas, materiales y fotos. No es el sitio oficial del capítulo, que está en https://owasp.org/chapters/uruguay.
 
 Hecho con [Astro](https://astro.build/), publicado en GitHub Pages en https://owasp-uruguay.github.io/.
 
@@ -11,61 +11,39 @@ Requisitos: Node.js 22.12 o más nuevo (recomendado 24, ver `.nvmrc`) y Git.
 ```sh
 npm install
 npm run dev          # http://localhost:4321/, se actualiza al guardar
-npm run dev:all      # igual, mostrando también las secciones ocultas
 npm run verify       # tests, chequeo de tipos, build y tests sobre dist/ (lo mismo que CI)
 npm run preview      # sirve dist/ como en producción
 ```
 
 `npm run verify` deja la salida completa en `.logs/verify.log`.
 
-Para ver cómo se verá el sitio otro día: `NOW=2026-12-01 npm run dev`. Sirve para revisar el cierre del call for speakers o la portada después del evento.
+Para ver cómo se verá el sitio otro día: `NOW=2027-01-15 npm run dev`. Sirve para revisar la portada antes y después de un evento.
 
 ## Dónde está cada cosa
 
 | Qué | Dónde |
 |---|---|
-| Datos del OWASP Meetup+ 2026 (fecha, horario, CFS, registro, textos) | `src/content/owasp-day-2026/event.yaml` |
-| Agenda, charlas con sus oradores, sponsors y FAQ del evento | `src/content/owasp-day-2026/*.yaml` (`agenda.yaml`, `talks.yaml`, ...) |
-| Eventos pasados y futuros | `src/content/events/<AAAA-MM-DD-slug>/index.mdx`, con `fotos/` y `adjuntos/` |
+| Eventos pasados y futuros | `src/content/events/<AAAA-MM-DD-slug>/index.mdx`, con `fotos/`, `oradores/`, `sponsors/` y `adjuntos/` |
 | Enlaces, redes, aviso de sitio no oficial, favicon | `src/data/site.ts` |
 | Logos | `src/assets/brand/` y `public/favicons/` |
 
-## El OWASP Meetup+ 2026
+## La portada
 
-La portada muestra la página del evento hasta el final del 30 de noviembre (hora de Montevideo). Desde el día siguiente pasa a mostrar el archivo de eventos. La página sigue en `/owasp-meetup-plus-2026/`; la ruta anterior, `/owasp-day-2026/`, redirige ahí.
+Se arma sola con los eventos de `src/content/events/`: al agregar un evento o cuando uno termina no hay que tocarla. El sitio se vuelve a publicar todos los días a las 06:00 (hora de Montevideo) para que los eventos pasen de "próximos" a "pasados".
 
-Lo que cambia solo, según la fecha: el botón "Postulá tu charla" desaparece después del 19 de octubre y la tarjeta del CFS pasa a "Convocatoria cerrada". El sitio se vuelve a publicar todos los días a las 06:00 para que esos cambios entren.
+- **Próximo evento**: los próximos con `featured: true`, en la banda amarilla. Si no hay ninguno, el próximo más cercano.
+- **Último evento**: el último con `featured: true` que ya pasó (si no hay, el último evento), con su portada, la cantidad de charlas y fotos y su primer enlace (por ejemplo, las presentaciones). Así el último evento grande queda destacado todo el año, hasta que pase el siguiente.
+- **Eventos recientes**: los seis eventos pasados que siguen.
+- **El capítulo**: texto fijo y números (años, eventos y charlas) que salen del archivo.
+- **Videos**: los tres últimos del [canal de YouTube](https://www.youtube.com/@owasp_uy), leídos de su feed al compilar (`src/lib/youtube.ts`). Las miniaturas se bajan y se sirven desde el sitio. Si YouTube no responde, la sección no aparece y el build sigue.
+- **Código de conducta** y **Sumate**.
 
-Lo que se cambia en `event.yaml`:
-
-- `registration.url`: el link de Eventbrite. Vacío, el botón de registro se ve deshabilitado con "próximamente".
-- `time`: el horario, por ejemplo `"09:00 a 17:30"`. Vacío, se lee "Horario a confirmar".
-- `sections`: call for speakers (`cfs`), agenda, charlas, oradores, sponsors y FAQ. En `false` no se publican: no quedan ni en el HTML. Para verlas en local sin tocar el archivo, `npm run dev:all` (aparecen con un borde rojo punteado).
-
-### Sorteo de premios
-
-La ruleta está en `/owasp-meetup-plus-2026/sorteo/`, accesible por su URL directa. Usa el tema y las fuentes locales del sitio y tiene modo de pantalla completa para proyectar.
-
-Cargá un CSV de Eventbrite con las columnas de nombre, apellido (opcional), correo del asistente y asistencia/check-in. Revisá la selección de columnas al importar: solo entran las personas presentes; los correos repetidos cuentan una sola vez. La inscripción o una orden confirmada no cuentan como asistencia. Se reconocen encabezados habituales en español e inglés y se pueden elegir manualmente.
-
-Hay cuatro lugares visibles para ganadores de igual importancia. La lista de premios se muestra por separado: 2 entradas para LLM Day, 1 suscripción de OWASP y 1 badge de OWASP, sin asociarlos a una posición. Al girar, cada participante tiene la misma probabilidad. La persona seleccionada sale de la ruleta automáticamente: **Está presente · confirmar ganador** confirma el lugar y habilita el siguiente, mientras **Omitir participante · no está** permite volver a girar por el mismo lugar sin devolverla al grupo. Los ganadores confirmados quedan visibles mientras se sortean los siguientes. El sorteo termina al confirmar los cuatro ganadores y el progreso se conserva al recargar. Podés volver a cargar un CSV actualizado; las personas ya seleccionadas siguen excluidas. **Reiniciar sorteo** borra los datos locales después de confirmar.
-
-El CSV se procesa en el navegador: los correos no aparecen en pantalla ni se envían a un servidor. Se guardan solo nombres y hashes de los correos para reconocer duplicados y conservar el sorteo al recargar. El progreso es propio de ese navegador y origen; usá una sola pestaña para operar. Si otra pestaña cambia el sorteo, los controles se bloquean hasta recargar. El archivo real del evento debe incluir información de check-in; los valores desconocidos de asistencia se excluyen.
-
-### Agenda y charlas
-
-La agenda (`agenda.yaml`) se publica con texto genérico: "Charla 1 ... Charla 6" con "TBD" y el panel sin panelistas. Los datos reales de cada charla están cargados en `talks.yaml` y se publican de a una:
-
-- Para anunciar una charla, poné `published: true` en su entrada de `talks.yaml`. En su lugar de la agenda pasa a verse el título, los oradores y el resumen desplegable (con una marca "EN" si es en inglés), y sus oradores entran a la grilla de "Oradores". La grilla aparece sola con el primer orador publicado.
-- Lo que no está publicado no llega al HTML ni al build (tampoco sus fotos); un test de `dist/` lo verifica. Para revisar todo en local: `npm run dev:all` o `SHOW_HIDDEN=talks npm run dev`. Para publicar todo de golpe: `sections.talks: true` en `event.yaml`.
-- Cada sesión de `agenda.yaml` con charla lleva `talk: "N"`, que apunta al `id` de `talks.yaml`: el `id` tiene que coincidir con el lugar de la charla en la agenda.
-- Una charla puede tener uno o varios oradores (`speakers`). Cada uno lleva su `linkedin`; la foto se baja de ese perfil, se guarda cuadrada en `src/content/owasp-day-2026/speakers/` (JPG, hasta ~800 px, sin metadatos) y se enlaza con `photo: ./speakers/nombre-apellido.jpg`. Sin foto se ve una silueta. Las fotos se sirven desde `/owasp-meetup-plus-2026/oradores/`.
-- El panel está en `talks.yaml` con el id `panel` y se anuncia de a una persona: dejá la charla en `published: false` (la agenda sigue diciendo "Panel de ciberdelito") y agregá cada panelista en `speakers` con `published: true` cuando se confirme. Los publicados aparecen en el slot del panel y en la grilla. Al completarse, `published: true` en el panel muestra también su resumen.
+El OWASP Meetup+ 2026 está en `/eventos/2026-11-30-owasp-meetup-plus-2026/`. Las rutas que se compartieron antes del evento (`/owasp-meetup-plus-2026/` y `/owasp-day-2026/`) redirigen ahí.
 
 ## Agregar un evento
 
 1. Creá `src/content/events/AAAA-MM-DD-slug/index.mdx`, por ejemplo `2026-03-12-meetup-marzo`. Minúsculas, números y guiones. El nombre de la carpeta es la dirección: `/eventos/2026-03-12-meetup-marzo/`.
-2. Fotos en `fotos/` (`01.jpg`, `02.jpg`...), adjuntos en `adjuntos/`. Se detectan solos.
+2. Fotos en `fotos/` (`01.jpg`, `02.jpg`...), adjuntos en `adjuntos/`. Se detectan solos. La primera foto es la portada del evento (o la que indique `cover`).
 3. Usá `index.mdx`, no `index.md`.
 
 ```mdx
@@ -85,13 +63,16 @@ talks:
     speakers:
       - name: Ana Pérez
         url: https://www.linkedin.com/in/anaperez
+        org: AppSec Lead · Empresa       # opcional
+        photo: ./oradores/ana-perez.jpg  # opcional, cuadrada
+    time: "19:00 - 19:40"                # opcional; reemplaza el número de la charla
     slides: https://docs.google.com/presentation/d/xxxx
 ---
 
 Texto libre del evento, en Markdown.
 ```
 
-Otros campos: `endDate`, `dateTbd`, `online`, `attachments`, `people`, `cover`, `page`, `featured`, `draft`. Están descriptos en `src/content.config.ts`.
+Otros campos: `endDate`, `dateTbd`, `online`, `attachments`, `people`, `sponsors`, `cover`, `album` (carpeta con todas las fotos cuando en `fotos/` va solo una selección), `featured` (evento grande: ver [La portada](#la-portada)), `draft`. Están descriptos en `src/content.config.ts`. El OWASP Meetup+ 2026 y el AppSec Days 2025 sirven de ejemplo completo.
 
 ## Fotos
 

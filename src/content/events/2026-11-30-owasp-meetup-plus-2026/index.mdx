@@ -1,0 +1,183 @@
+---
+title: OWASP Meetup+ Uruguay 2026
+date: 2026-11-30
+kind: conferencia
+summary: Una jornada gratuita sobre ciberseguridad con seis charlas y un panel de ciberdelito, el 30 de noviembre de 2026 en el Auditorio Mario Benedetti de la Torre de ANTEL.
+venue:
+  name: Auditorio Mario Benedetti, Torre de las Telecomunicaciones de ANTEL
+  address: Guatemala 1075, Montevideo
+featured: true
+album: https://drive.google.com/drive/folders/1KBLrA5kEru6fjltn9gw6ZLA_1EJcuvE6
+talks:
+  - title: "Hands on: agentes de IA en pentest"
+    time: 10:00 - 10:40
+    speakers:
+      - name: Pablo Alzuri
+        url: https://www.linkedin.com/in/palzuri/
+        org: CISO · QoxIT, OWASP UY
+        photo: ./oradores/pablo-alzuri.jpg
+    abstract: |-
+      ¿Cuánto más rinde un pentester cuando trabaja con IA? Esta sesión recorre la evolución del uso de IA en el ethical hacking: desde los primeros usos como asistente para escribir exploits, con un caso real que pasó de hacerse a mano a resolverse en una fracción del tiempo, hasta los harness de agentes que se usan hoy.
+
+      La parte central es práctica: mostramos cómo armar un harness de agentes y cómo aplicarlo, con OWASP Juice Shop como objetivo, en todas las etapas de un pentest de caja blanca, desde el reconocimiento y la identificación de la superficie hasta la detección, la explotación y el reporte. En cada etapa vemos qué hace el agente, qué hace la persona y cuánto tiempo se gana. Cerramos con los números reales de la corrida: hallazgos, cobertura, tiempo y costo, y analizamos cómo extender el enfoque a pentests de caja gris y caja negra.
+
+      Una regla atraviesa toda la sesión: los agentes encuentran, las personas deciden.
+    slides: https://drive.google.com/file/d/1vb1AEpggQo2p7K2GjPRDFMmNIsyFMdcN/view
+  - title: "Caminos del deseo: cómo hacer que las personas quieran ser seguras"
+    time: 10:40 - 11:20
+    speakers:
+      - name: Santiago Ingold
+        url: https://www.linkedin.com/in/experto-ciber/
+        org: Fundador · BlackPitbull y ExpertoCiber
+        photo: ./oradores/santiago-ingold.jpg
+    abstract: |-
+      En los parques, las personas suelen ignorar los senderos diseñados y crear sus propios caminos sobre el césped. Estos recorridos, conocidos como Desire Paths o caminos del deseo, revelan una realidad: las personas no siempre siguen los caminos previstos, sino los que les resultan más convenientes.
+
+      En el desarrollo de software sucede algo similar. Diseñamos procesos, herramientas y controles de seguridad, pero los equipos encuentran atajos para evitarlos.
+
+      ¿Y si, en lugar de intentar impedir esos comportamientos, empezáramos por comprenderlos?
+
+      Esta charla propone una perspectiva diferente sobre el desarrollo seguro: observar los caminos que realmente recorren los desarrolladores para diseñar prácticas de seguridad que quieran adoptar.
+
+      A través de ejemplos y una metodología sencilla, exploraremos cómo convertir la fricción en oportunidades de mejora.
+
+      Quizás el desafío no sea construir más barreras, sino diseñar mejores caminos.
+    slides: https://drive.google.com/file/d/1wQ95wTlsjzGedbtgrapRliMBrhWBLzEP/view
+  - title: "When AI Agents Meet Payment APIs: The New Authorization Problem (English)"
+    time: 11:50 - 12:30
+    speakers:
+      - name: André Agostinho
+        url: https://www.linkedin.com/in/andre-agostinho
+        org: CPTO · OnlyPay
+        photo: ./oradores/andre-agostinho.jpg
+      - name: Antônio Bittencourt
+        url: https://www.linkedin.com/in/antonio-bittencourt/
+        org: TL Cloud & Platform
+        photo: ./oradores/antonio-bittencourt.jpg
+    abstract: |-
+      AI agents are evolving beyond conversational assistants into autonomous systems capable of executing business workflows and initiating financial transactions. This raises a critical security question: Does an authenticated AI agent have the authority to move money?
+
+      This session explores the security challenges of agent-driven payments through a realistic scenario inspired by Brazil’s fintech ecosystem. An AI agent is instructed to distribute R$100,000 to 200 eligible recipients. What happens when an attacker manipulates campaign data to introduce an unauthorized beneficiary?
+
+      Through threat modeling, reference architectures, and a controlled technical demonstration, we examine how agentic threats intersect with traditional API vulnerabilities.
+
+      We connect these risks to the OWASP Top 10 for Agentic Applications (2025) and the OWASP API Security Top 10, focusing on Agent Goal Hijack, Tool Misuse, privilege abuse, and broken authorization.
+
+      Attendees will explore practical security controls, including independent authorization policies, explicit delegation, tenant isolation, transaction limits, human approval, and auditability.
+
+      Combining fintech experience with hands-on security engineering, this session demonstrates how to prevent unauthorized financial transactions, even when AI agents are compromised.
+
+      Target audience: Security professionals, API developers, architects, fintech engineers, and technology leaders.
+
+      Key takeaway: AI agents can propose financial actions, but only independent authorization controls should decide whether money moves.
+    slides: https://drive.google.com/file/d/1lcLujWrFXut7s6YMpnfF2Nl323LiZRNR/view
+  - title: "ADversary: From User to Domain Admin"
+    time: 12:30 - 13:10
+    speakers:
+      - name: Wander Astorga
+        url: https://www.linkedin.com/in/wanderastorga/
+        org: Cybersecurity Engineer
+        photo: ./oradores/wander-astorga.jpg
+      - name: German Marquez
+        url: https://www.linkedin.com/in/german-marquez875/
+        org: AD Pentesting Expert
+        photo: ./oradores/german-marquez.jpg
+    abstract: |-
+      Una charla práctica sobre cómo comprometer un entorno de Active Directory desde una perspectiva ofensiva: empezando con una cuenta de dominio de pocos privilegios y avanzando hasta el control total del dominio.
+
+      Veremos técnicas que aparecen de forma habitual en evaluaciones reales de AD: enumeración, abuso de credenciales, ataques Kerberos, configuraciones inseguras, escalada de privilegios, movimiento lateral y análisis de rutas de ataque hasta llegar a Domain Admin.
+
+      La idea no es mostrar una colección de comandos, sino entender cómo distintas debilidades se conectan entre sí para formar una ruta de ataque completa: qué información buscar, cómo interpretarla y cómo decidir el siguiente movimiento.
+
+      Orientada a pentesters, red teamers, blue teamers, profesionales de seguridad y estudiantes con base en Windows y Active Directory que quieran profundizar en seguridad ofensiva.
+    slides: https://drive.google.com/file/d/14-Kdow9tjn4udEm1I65aDa80SJUveGn2/view
+  - title: Una noche con ARTEX
+    time: 14:40 - 15:20
+    speakers:
+      - name: Andrés Gómez
+        url: https://www.linkedin.com/in/andresgo/
+        org: Líder de práctica · Nexa
+        photo: ./oradores/andres-gomez.jpg
+      - name: Javier Gelós
+        url: https://www.linkedin.com/in/javiergelos/
+        org: Líder técnico · Nexa
+        photo: ./oradores/javier-gelos.jpeg
+    abstract: |-
+      Este año nos tocó investigar una intrusión de una fintech llevada adelante con ARTEX, un framework de pentest agéntico. El atacante entró por un SSRF en una aplicación expuesta a internet, aunque no fue el SSRF lo que lo llevó lejos. Estuvo casi tres semanas juntando credenciales e intentando escalar sin suerte, hasta que encontró la llave donde nadie la estaba buscando. A partir de ahí todo se aceleró. Pasó de administrador de AWS a los clústeres de PCI en media hora, y en una sola noche recorrió lo que a un red team le lleva semanas, sin preocuparse demasiado por pasar desapercibido.
+
+      En esta charla reconstruimos esa noche: cómo se movió entre la nube, la identidad y Kubernetes, qué fue dejando a su paso, y por qué aun haciendo ruido, llegó tan lejos. Vamos a mostrar qué rastro deja un agente y en qué se diferencia de un operador humano. Ninguna de las fallas que aprovechó era nueva; lo que cambió es la velocidad con la que un agente las encuentra y las encadena, y eso nos obliga a repensar cómo defendemos.
+  - title: Panel de ciberdelito
+    time: 15:20 - 16:20
+    speakers:
+      - name: María Graciana Abelenda
+        url: https://www.linkedin.com/in/ma-graciana-abelenda-84b240203/
+        org: Abogada · Redactora de la Ley N.º 20.327 de ciberdelitos
+        photo: ./oradores/graciana-abelenda.jpg
+      - name: Winston Rodríguez
+        org: Comisario Mayor · Unidad de Cibercrimen, Policía Nacional
+      - name: Gerardo Canedo
+        url: https://www.linkedin.com/in/gcanedo/
+        org: Cybersecurity Senior Consultant · Grant Thornton, OWASP UY
+        photo: ./oradores/gerardo-canedo.jpg
+      - name: Joaquín Cabrera
+        url: https://www.linkedin.com/in/cabrerajoaquin/
+        org: Gerente del CERT · CERTuy, Agesic
+        photo: ./oradores/joaquin-cabrera.jpg
+      - name: Macarena Fariña
+        url: https://www.linkedin.com/in/mar%C3%ADa-macarena-fari%C3%B1a-cruellas-17169148/
+        org: Moderadora · Counsel, Guyer & Regules
+        photo: ./oradores/macarena-farina.jpg
+  - title: Confiás en tu IA. El atacante cuenta con eso.
+    time: 16:50 - 17:30
+    speakers:
+      - name: Maximiliano Alonzo
+        url: https://www.linkedin.com/in/maximiliano-alonzo-18075720/
+        org: Analista en Seguridad Informática
+        photo: ./oradores/maximiliano-alonzo.jpeg
+    abstract: |-
+      Cómo manipular sus respuestas y acciones sin tocar el modelo.
+
+      Un modelo puede funcionar exactamente como fue diseñado y, aun así, responder o actuar sobre una realidad manipulada. Esta charla analiza cómo se comprometen sus datos, fuentes, contexto y herramientas sin necesidad de modificar el modelo.
+    slides: https://drive.google.com/file/d/180c6NBIuikeCRc09g70NdM9T5i-o-9rx/view
+sponsors:
+  - name: Krav Maga Hacking
+    url: https://www.kmhcorp.com/
+    logo: ./sponsors/krav-maga-hacking.png
+    tier: Apoyan
+  - name: Nexa
+    url: https://www.wearenexa.com/
+    logo: ./sponsors/nexa.png
+    tier: Apoyan
+  - name: QoxIT
+    url: https://www.qoxit.com/
+    logo: ./sponsors/qoxit.svg
+    tier: Apoyan
+  - name: Sabyk by Domus Global
+    url: https://www.sabyk.com/
+    logo: ./sponsors/sabyk.svg
+    tier: Apoyan
+  - name: Tilsor
+    url: https://tilsor.com.uy/
+    logo: ./sponsors/tilsor.png
+    tier: Apoyan
+  - name: Antel
+    url: https://www.antel.com.uy/
+    logo: ./sponsors/antel.svg
+    tier: Sede
+  - name: InfoSecMap
+    url: https://infosecmap.com/
+    logo: ./sponsors/infosecmap.png
+    tier: Comunidad
+  - name: ISACA Montevideo Chapter
+    url: https://engage.isaca.org/montevideochapter/home
+    logo: ./sponsors/isaca.png
+    tier: Comunidad
+  - name: CUTI
+    url: https://cuti.org.uy/
+    logo: ./sponsors/cuti.png
+    tier: Comunidad
+---
+
+Una jornada abierta y gratuita sobre ciberseguridad para quien desarrolla, prueba, opera o protege software. Seis charlas y un panel sobre ciberdelito, con lugar para preguntas, de gente que trabaja en esto todos los días.
+
+Durante el día también se jugó TILIA, un CTF de Tilsor para poner a prueba los límites de una IA. Los ganadores se anunciaron en el cierre.

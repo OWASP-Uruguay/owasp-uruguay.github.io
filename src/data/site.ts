@@ -4,6 +4,7 @@ export const chapter = {
   founded: 2010,
   tagline: 'Eventos, charlas y fotos del capítulo uruguayo de OWASP.',
   owaspPage: 'https://owasp.org/chapters/uruguay',
+  youtubeChannelId: 'UC0-Z2Mufb062rREkmmEHTHQ',   // @owasp_uy: sus últimos videos van a la portada
 };
 
 // Texto del aviso de sitio no oficial (barra superior y pie).
@@ -31,15 +32,11 @@ export const joinLinks = {
   googleGroup: 'https://groups.google.com/a/owasp.org/forum/#!forum/uruguay-chapter',
   membership: 'https://owasp.org/membership/',
   codeOfConduct: 'https://owasp.org/policy/code-of-conduct',
+  talkSubmission: 'https://forms.gle/WVqDgruhNWgf1oLA7',
+  joinChapter: 'https://owasp.org/chapters/uruguay?join=1'
 };
 
-// Ítem del menú. `mobileOnly` lo oculta en escritorio.
-export interface NavItem { label: string; href: string; mobileOnly?: boolean }
-export interface Cta { label: string; href?: string; ariaLabel?: string; disabled?: boolean }
-// Barra propia de la página de un evento: sus secciones y su botón, separados del menú del sitio.
-export interface EventBar { title: string; items: NavItem[]; cta?: Cta }
-
-// Menú del sitio. El evento vigente no va acá: aparece como aviso aparte (ver Header.astro).
-export const nav: NavItem[] = [
+// Menú del sitio.
+export const nav = [
   { label: 'Eventos', href: '/eventos/' },
 ];

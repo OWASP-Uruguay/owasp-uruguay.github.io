@@ -7,14 +7,14 @@ interface Props { id?: string; title?: string }
 const { id = 'participa', title = 'Sumate a la comunidad' } = Astro.props;
 const net = (icon: string) => social.find((s) => s.icon === icon)!.url;
 const ways = [
-  { title: 'Vení a las meetups', text: 'Charlas abiertas y gratuitas. Anotate en Meetup y te avisamos de cada encuentro.', label: 'Grupo en Meetup', href: net('meetup') },
-  { title: 'Entrá al Slack', text: 'El canal #owasp-uruguay es donde se organiza el capítulo. Pedí tu invitación.', label: 'Invitación a Slack', href: joinLinks.slackInvite },
-  { title: 'Lista de correo', text: 'Anuncios y discusión del capítulo en el grupo de Google.', label: 'Google Group', href: joinLinks.googleGroup },
-  { title: 'Colaborá en GitHub', text: 'Contenido, herramientas y este mismo sitio viven en los repositorios del capítulo.', label: 'OWASP-Uruguay', href: net('github') },
+  { title: 'Vení a las meetups', text: 'Charlas abiertas y gratuitas. Registrate en el sitio oficial del capítulo y te avisamos de cada encuentro.', label: 'Unirse', href: joinLinks.joinChapter },
+  { title: 'Entrá al Slack', text: 'El canal #owasp-uruguay es otro de nuestros medios de comunicación dentro del espacio de OWASP global. Pedí tu invitación.', label: 'Invitación a Slack', href: joinLinks.slackInvite },
+  { title: 'Lista de correo', text: 'Anuncios, calendario y discusión del capítulo en el grupo de Google.', label: 'Google Group', href: joinLinks.googleGroup },
+  { title: 'Colaborá en GitHub', text: 'Contenido, herramientas y este mismo sitio viven en los repositorios del capítulo. Comunícate si ves algo a mejorar.', label: 'OWASP-Uruguay', href: net('github') },
   { title: 'Mirá las charlas', text: 'Grabaciones de meetups y eventos. Dejanos tus comentarios.', label: 'Canal de YouTube', href: net('youtube') },
-  { title: 'Hacete miembro', text: 'La membresía de OWASP apoya los proyectos y al capítulo local.', label: 'Membresía OWASP', href: joinLinks.membership },
-  { title: 'Proponé una charla', text: '¿Tenés algo para contar sobre seguridad de aplicaciones? Escribinos por Slack o Meetup.', label: 'Escribinos en Slack', href: net('slack') },
-  { title: 'Recibí una meetup', text: 'Tu empresa puede ofrecer el espacio, el break o el streaming de un encuentro.', label: 'Sitio del capítulo', href: chapter.owaspPage },
+  { title: 'Hacete miembro', text: 'La membresía de OWASP apoya los proyectos globales y la fundación en general.', label: 'Membresía OWASP', href: joinLinks.membership },
+  { title: 'Proponé una charla', text: '¿Tenés algo para contar sobre seguridad de aplicaciones? Escribinos por Slack o Meetup.', label: 'Llená el formulario', href: joinLinks.talkSubmission },
+  { title: 'Recibí una meetup', text: 'Tu empresa puede ofrecer el espacio, el break o el streaming de un encuentro.', label: 'Contactá a los líderes', href: chapter.owaspPage },
 ];
 ---
 <section class="cta-band join" id={id} aria-labelledby={`${id}-title`}>

@@ -27,8 +27,11 @@ export default defineConfig({
   site: process.env.SITE_URL || 'https://owasp-uruguay.github.io',
   base,
   trailingSlash: 'always',
-  // El evento 2026 se llamaba OWASP Day: la ruta vieja sigue llevando a la página.
-  redirects: { '/owasp-day-2026/': `${prefix}/owasp-meetup-plus-2026/` },
+  // Rutas que se compartieron del OWASP Meetup+ 2026 (antes OWASP Day): llevan a su página en el archivo.
+  redirects: Object.fromEntries(['/owasp-meetup-plus-2026/', '/owasp-day-2026/']
+    .map((from) => [from, `${prefix}/eventos/2026-11-30-owasp-meetup-plus-2026/`])),
+  // Miniaturas de YouTube de la portada: se bajan al compilar y se sirven desde el sitio.
+  image: { domains: ['i.ytimg.com'] },
   markdown: { processor: markdownProcessor },
   integrations: [mdx()],
 });

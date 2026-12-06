@@ -1,33 +1,49 @@
 ---
-// Portada. Mientras el OWASP Meetup+ 2026 no terminó, muestra su página; después, el archivo de eventos.
+// Portada. Todo sale de src/content/events: al agregar o terminar un evento no hace falta tocar este archivo.
+//   Próximo evento: los próximos con `featured` (o el más cercano) en la banda amarilla.
+//   Último evento: el último `featured` que ya pasó (o el último evento), con su portada y fotos.
+//   Recientes: los siguientes seis eventos pasados.
+//   Videos: los últimos del canal de YouTube (src/lib/youtube.ts).
 import { Image } from 'astro:assets';
-import Page from '~/components/chapter/Page.astro';
+import Base from '~/layouts/Base.astro';
 import Arrow from '~/components/Arrow.astro';
 import EventGrid from '~/components/chapter/EventGrid.astro';
 import JoinBand from '~/components/chapter/JoinBand.astro';
+import Conduct from '~/components/chapter/Conduct.astro';
 import heroSalvo from '~/assets/hero-salvo.webp';
-import { chapter } from '~/data/site';
-import EventPage from '~/components/owasp-day/EventPage.astro';
-import { getEntry } from 'astro:content';
-import { getEvents, isUpcoming, eventHref, formatDate, kindLabel, url } from '~/lib/events';
+import { chapter, social } from '~/data/site';
+import { getEvents, isUpcoming, eventHref, eventCover, eventPhotos, formatDate, kindLabel, url } from '~/lib/events';
 import { NOW } from '~/lib/env';
-import { isOver } from '~/lib/when';
-
-const current = await getEntry('owaspDay', 'event');
-const showEvent = current && !isOver(current.data.date, NOW);
+import { latestVideos } from '~/lib/youtube';
 
 const events = await getEvents();
 const upcoming = events.filter((e) => isUpcoming(e)).reverse();          // el más cercano primero
 const past = events.filter((e) => !isUpcoming(e));
-// Banda destacada: próximos con featured; si no hay, el próximo más cercano.
 const featured = upcoming.filter((e) => e.data.featured);
 const band = featured.length ? featured : upcoming.slice(0, 1);
 const nextOthers = upcoming.filter((e) => !band.includes(e));
-const recent = past.slice(0, 6);
+const last = past.find((e) => e.data.featured) ?? past[0];
+const recent = past.filter((e) => e !== last).slice(0, 6);
 
+const videos = await latestVideos(chapter.youtubeChannelId);
+const youtube = social.find((s) => s.icon === 'youtube')!.url;
+const dayFmt = new Intl.DateTimeFormat('es-UY', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'America/Montevideo' });
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+const lastCover = last && eventCover(last);
+const lastPhotos = last ? eventPhotos(last.id) : [];
+const lastMeta = last ? [
+  formatDate(last),
+  last.data.talks.length > 0 && plural(last.data.talks.length, 'charla', 'charlas'),
+  lastPhotos.length > 0 && plural(lastPhotos.length, 'foto', 'fotos'),
+].filter(Boolean) as string[] : [];
+
+const stats = [
+  { n: NOW.getFullYear() - chapter.founded, label: 'años' },
+  { n: past.length, label: 'eventos' },
+  { n: past.reduce((n, e) => n + e.data.talks.length, 0), label: 'charlas' },
+];
 ---
-{showEvent ? <EventPage canonicalPath="/owasp-meetup-plus-2026/" /> : (
-<Page title="OWASP Uruguay" description={`${chapter.tagline} Meetups, talleres y el OWASP Day, desde ${chapter.founded}.`} photoCredit>
+<Base title="OWASP Uruguay" description={`${chapter.tagline} Meetups, talleres y conferencias desde ${chapter.founded}.`} photoCredit>
   <section class="hero hero--chapter" aria-labelledby="hero-title">
     <div class="hero__inner">
       <div class="hero__text">
@@ -72,7 +88,7 @@ const recent = past.slice(0, 6);
             <div><dt>Fecha</dt><dd>{formatDate(e)}</dd></div>
             {e.data.venue && <div><dt>Lugar</dt><dd>{e.data.venue.name}{e.data.venue.address && <>, {e.data.venue.address}</>}</dd></div>}
           </dl>
-          <a class="btn btn--black feature__btn" href={eventHref(e)}>{e.data.page ? `Conocé el ${e.data.title.replace(/ Montevideo/, '')}` : 'Ver el evento'} <Arrow /></a>
+          <a class="btn btn--black feature__btn" href={eventHref(e)}>Ver el evento <Arrow /></a>
         </div>
       </div>
     </section>
@@ -93,6 +109,30 @@ const recent = past.slice(0, 6);
     </section>
   )}
 
+  {last && (
+    <section class="section section--light last" aria-labelledby="ultimo-title">
+      <span class="deco last__quarter" aria-hidden="true"></span>
+      <div class="container last__grid">
+        <div class="last__text">
+          <p class="eyebrow">Último evento <span class="nowrap">· {kindLabel[last.data.kind]}</span></p>
+          <span class="bar" aria-hidden="true"></span>
+          <h2 class="section-title" id="ultimo-title">{last.data.title}</h2>
+          <p class="last__summary">{last.data.summary}</p>
+          <ul class="ev-card__meta" aria-label="Detalles">{lastMeta.map((m) => <li>{m}</li>)}</ul>
+          <p class="hero__ctas last__ctas">
+            <a class="btn btn--black" href={eventHref(last)}>Ver el evento <Arrow /></a>
+            {last.data.links[0] && <a class="btn btn--outline-black" href={last.data.links[0].url} rel="noopener">{last.data.links[0].label}</a>}
+          </p>
+        </div>
+        {lastCover && (
+          <a class="last__media" href={eventHref(last)} tabindex="-1" aria-hidden="true">
+            <Image src={lastCover} alt="" widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 56vw" />
+          </a>
+        )}
+      </div>
+    </section>
+  )}
+
   <section class="section section--dark recent" aria-labelledby="recientes-title">
     <span class="deco recent__half" aria-hidden="true"></span>
     <div class="container">
@@ -109,7 +149,59 @@ const recent = past.slice(0, 6);
     </div>
   </section>
 
+  <section class="section section--light about" id="capitulo" aria-labelledby="capitulo-title">
+    <span class="deco deco--about-half" aria-hidden="true"></span>
+    <div class="container">
+      <p class="eyebrow">El capítulo</p>
+      <span class="bar" aria-hidden="true"></span>
+      <h2 class="section-title" id="capitulo-title">Seguridad de aplicaciones, <span class="hl-blue">en comunidad</span></h2>
+      <div class="about__grid">
+        <div>
+          <p class="lead">OWASP es una fundación sin fines de lucro que impulsa la seguridad del software con proyectos abiertos como el Top 10, ASVS y SAMM.</p>
+          <p>El capítulo de Uruguay existe desde {chapter.founded}. Organiza meetups, talleres y conferencias gratuitas para quien desarrolla, prueba, opera o protege software. Lo llevan adelante voluntarios y cualquiera puede sumarse.</p>
+        </div>
+        <aside class="about__chapter" aria-labelledby="oficial-title">
+          <h3 id="oficial-title">Sitio oficial del capítulo</h3>
+          <p>Este es el sitio comunitario de eventos. La información oficial del capítulo, con sus líderes y su contacto, está en owasp.org.</p>
+          <a class="link-arrow" href={chapter.owaspPage} rel="noopener">owasp.org/chapters/uruguay</a>
+        </aside>
+      </div>
+      <ul class="stats" aria-label="El capítulo en números">
+        {stats.map((s) => <li><strong>{s.n}</strong><span>{s.label}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  {videos.length > 0 && (
+    <section class="section section--dark" aria-labelledby="videos-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Videos</p>
+            <span class="bar" aria-hidden="true"></span>
+            <h2 class="section-title" id="videos-title">Mirá las <span class="hl-blue">charlas</span></h2>
+          </div>
+          <a class="link-arrow" href={youtube} rel="noopener">Ver el canal de YouTube</a>
+        </div>
+        <ul class="ev-grid" role="list">
+          {videos.map((v) => (
+            <li>
+              <article class="ev-card">
+                <div class="ev-card__media">
+                  <Image src={v.thumb} alt="" width={480} height={270} fit="cover" />
+                  <span class="ev-card__chip">YouTube</span>
+                </div>
+                <p class="ev-card__date"><time datetime={v.date.toLocaleDateString('en-CA', { timeZone: 'America/Montevideo' })}>{dayFmt.format(v.date)}</time></p>
+                <h3 class="ev-card__title"><a href={v.url} rel="noopener">{v.title}</a></h3>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+
+  <Conduct />
 
   <JoinBand />
-</Page>
-)}
+</Base>
