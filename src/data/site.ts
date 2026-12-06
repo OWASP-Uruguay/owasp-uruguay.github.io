@@ -31,6 +31,7 @@ export const joinLinks = {
   googleGroup: 'https://groups.google.com/a/owasp.org/forum/#!forum/uruguay-chapter',
   membership: 'https://owasp.org/membership/',
   codeOfConduct: 'https://owasp.org/policy/code-of-conduct',
+  talkSubmission: 'https://forms.gle/WVqDgruhNWgf1oLA7'
 };
 
 // Menú del sitio.
