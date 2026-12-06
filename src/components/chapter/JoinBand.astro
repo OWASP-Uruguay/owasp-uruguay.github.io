@@ -7,7 +7,7 @@ interface Props { id?: string; title?: string }
 const { id = 'participa', title = 'Sumate a la comunidad' } = Astro.props;
 const net = (icon: string) => social.find((s) => s.icon === icon)!.url;
 const ways = [
-  { title: 'Vení a las meetups', text: 'Charlas abiertas y gratuitas. Anotate en Meetup y te avisamos de cada encuentro.', label: 'Grupo en Meetup', href: net('meetup') },
+  { title: 'Vení a las meetups', text: 'Charlas abiertas y gratuitas. Registrate en el sitio oficial del capítulo y te avisamos de cada encuentro.', label: 'Unirse', href: joinLinks.joinChapter },
   { title: 'Entrá al Slack', text: 'El canal #owasp-uruguay es otro de nuestros medios de comunicación dentro del espacio de OWASP global. Pedí tu invitación.', label: 'Invitación a Slack', href: joinLinks.slackInvite },
   { title: 'Lista de correo', text: 'Anuncios, calendario y discusión del capítulo en el grupo de Google.', label: 'Google Group', href: joinLinks.googleGroup },
   { title: 'Colaborá en GitHub', text: 'Contenido, herramientas y este mismo sitio viven en los repositorios del capítulo. Comunícate si ves algo a mejorar.', label: 'OWASP-Uruguay', href: net('github') },
