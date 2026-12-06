@@ -72,7 +72,7 @@ talks:
 Texto libre del evento, en Markdown.
 ```
 
-Otros campos: `endDate`, `dateTbd`, `online`, `attachments`, `people`, `sponsors`, `cover`, `featured` (evento grande: ver [La portada](#la-portada)), `draft`. Están descriptos en `src/content.config.ts`. El OWASP Meetup+ 2026 y el AppSec Days 2025 sirven de ejemplo completo.
+Otros campos: `endDate`, `dateTbd`, `online`, `attachments`, `people`, `sponsors`, `cover`, `album` (carpeta con todas las fotos cuando en `fotos/` va solo una selección), `featured` (evento grande: ver [La portada](#la-portada)), `draft`. Están descriptos en `src/content.config.ts`. El OWASP Meetup+ 2026 y el AppSec Days 2025 sirven de ejemplo completo.
 
 ## Fotos
 

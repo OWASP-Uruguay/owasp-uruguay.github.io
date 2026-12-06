@@ -21,7 +21,7 @@ export async function getStaticPaths() {
 
 interface Props { entry: EventEntry; newer?: EventEntry; older?: EventEntry }
 const { entry, newer, older } = Astro.props;
-const { title, summary, kind, date, venue, online, links, talks, people, sponsors } = entry.data;
+const { title, summary, kind, date, venue, online, links, talks, people, sponsors, album } = entry.data;
 const { Content } = await render(entry);
 const photos = eventPhotos(entry.id);
 const files = eventAttachments(entry);
@@ -135,7 +135,10 @@ const hasBody = Boolean(entry.body?.trim());
             <h2 class="eyebrow" id="fotos-title">Galería</h2>
             <span class="bar" aria-hidden="true"></span>
           </div>
-          <p class="section-head__note">{photos.length} {photos.length === 1 ? 'foto' : 'fotos'}. Tocá una para verla en grande.</p>
+          <p class="section-head__note">
+            {album ? `Una selección de ${photos.length} fotos.` : `${photos.length} ${photos.length === 1 ? 'foto' : 'fotos'}.`} Tocá una para verla en grande.
+            {album && <><br /><a class="link-arrow" href={album} rel="noopener">Todas las fotos del evento</a></>}
+          </p>
         </div>
         <Gallery photos={photos} title={title} />
       </div>

@@ -59,6 +59,7 @@ const events = defineCollection({
         .array(z.object({ name: z.string(), url: z.url().optional(), logo: image().optional(), tier: z.string().optional() }))
         .default([]),
       cover: image().optional(),                 // si falta, se usa la primera foto
+      album: z.url().optional(),                 // carpeta con todas las fotos (ej. Google Drive) si en fotos/ va una selección
       featured: z.boolean().default(false),      // evento grande: banda de "Próximo evento" y, después, destacado en la portada
       draft: z.boolean().default(false),
     });
