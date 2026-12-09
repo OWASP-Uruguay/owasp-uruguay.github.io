@@ -54,11 +54,24 @@ El CSV se procesa en el navegador: los correos no aparecen en pantalla ni se env
 
 ### Certificado de asistencia
 
-La plantilla está en `/owasp-meetup-plus-2026/certificado/`, accesible por su URL directa (no se indexa). Toma el nombre, la fecha, el horario y la sede de `event.yaml`.
+La plantilla está en `/owasp-meetup-plus-2026/certificado/`, accesible por su URL directa (no se indexa). Toma el nombre, la fecha, el horario y la sede de `event.yaml`. Hay dos formas de usarla.
 
-Escribí los nombres, uno por línea, y las firmas (nombre y rol, hasta dos). **Imprimir o guardar PDF** saca una hoja A4 apaisada por persona: en el diálogo elegí «Guardar como PDF», márgenes «Ninguno» y gráficos de fondo activados. Hay una opción de fondo claro para imprimir en papel y un prefijo opcional para numerar los certificados (`OMU26-001`, `OMU26-002`...).
+**Un PDF por persona, desde el CSV de Eventbrite** (para mandarlos por mail). La primera vez: `npm install` y `npx playwright install chromium`.
 
-Los datos se procesan en el navegador y no se guardan. Se pueden pasar por la URL para mandar un link por persona: `?nombre=Ana%20Pérez&firma1=...&rol1=...&firma2=...&rol2=...&codigo=OMU26&tema=claro`.
+```sh
+npm run certificados -- asistentes.csv \
+  --firma1 firma.png --nombre1 "Nombre Apellido" --rol1 "Chapter Leader, OWASP Uruguay" \
+  --codigo OMU26
+```
+
+- Lee el CSV igual que el sorteo: solo entran las personas con check-in y los correos repetidos cuentan una vez. `--todos` genera uno por cada persona del CSV sin mirar el check-in.
+- Deja en `certificados/` un PDF A4 por persona (`OMU26-001-ana-perez.pdf`, ...) y `lista.csv` con nombre, correo, código y archivo, para la combinación de correspondencia. La carpeta está en `.gitignore`: no la subas, tiene datos personales.
+- Firmas: `--firma1`/`--nombre1`/`--rol1` y, opcional, `--firma2`/`--nombre2`/`--rol2`. La imagen puede ser PNG, JPG o WEBP; el fondo claro se quita solo. En el certificado negro el trazo sale blanco; con `--tema claro`, con su color.
+- Los nombres cargados todo en mayúsculas o minúsculas se pasan a mayúscula inicial ("JUAN PÉREZ" → "Juan Pérez").
+- Para probar con una persona: `--solo ana`. Todas las opciones: `npm run certificados -- --help`.
+- Si no hay `dist/`, compila el sitio antes. Todo corre en tu computadora: el CSV, los correos y las firmas no se suben a ningún lado.
+
+**Desde el navegador.** En la página, escribí los nombres (uno por línea), las firmas (nombre, rol e imagen) y usá **Imprimir o guardar PDF**: sale un solo PDF con una hoja A4 apaisada por persona. En el diálogo de impresión elegí márgenes «Ninguno» y activá los gráficos de fondo. Hay opción de fondo claro y un prefijo para numerar. Los datos no se guardan; los textos (no las imágenes) se pueden pasar por la URL: `?nombre=Ana%20Pérez&firma1=...&rol1=...&codigo=OMU26&tema=claro`.
 
 ### Agenda y charlas
 

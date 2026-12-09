@@ -106,11 +106,17 @@
   display: flex; flex-direction: column; justify-content: flex-end;
   width: 19cqw; min-height: 5.6cqw;
 }
+/* La firma se apoya sobre la línea. En fondo negro el trazo se muestra blanco; en fondo claro, con su color. */
+.cert__sign-img {
+  display: block; align-self: flex-start; max-width: 17cqw; max-height: 5.2cqw; width: auto; height: auto;
+  margin: 0 0 -.9cqw .6cqw; object-fit: contain; object-position: left bottom;
+  filter: brightness(0) invert(1);
+}
+.cert--light .cert__sign-img { filter: none; }
+.cert__sign-line { display: block; margin-bottom: .8cqw; border-top: .12cqw solid var(--rule); }
 .cert__sign strong { font-size: 1.2cqw; font-weight: 700; }
 .cert__sign strong:empty { display: none; }
-.cert__sign span { font-size: 1cqw; color: var(--muted); }
-/* La línea de firma queda arriba del nombre, con espacio libre para firmar encima. */
-.cert__sign::before { content: ""; display: block; margin-top: auto; margin-bottom: .8cqw; border-top: .12cqw solid var(--rule); }
+.cert__sign-role { font-size: 1cqw; color: var(--muted); }
 
 .cert__seal { display: flex; align-items: center; gap: 1cqw; }
 .cert__seal img { width: 5cqw; height: 5cqw; }

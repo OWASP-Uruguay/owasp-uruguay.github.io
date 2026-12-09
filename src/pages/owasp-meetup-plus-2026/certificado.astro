@@ -39,7 +39,9 @@ const links = [
     <p class="cert-tool__lead">
       Escribí los nombres, uno por línea, y usá <strong>Imprimir o guardar PDF</strong>: sale una hoja A4 apaisada por persona.
       En el diálogo de impresión elegí «Guardar como PDF», sin márgenes y con gráficos de fondo activados.
+      La imagen de la firma puede tener fondo blanco o transparente: el fondo se quita solo.
       Los datos quedan en este navegador: no se guardan ni se envían.
+      Para un PDF por persona desde el CSV de Eventbrite, ver <code>npm run certificados</code> en el README.
     </p>
 
     <form class="cert-form" id="cert-form">
@@ -51,11 +53,13 @@ const links = [
         <legend>Firma 1</legend>
         <label><span>Nombre</span><input name="firma1" autocomplete="off"></label>
         <label><span>Rol</span><input name="rol1" placeholder="Chapter Leader, OWASP Uruguay" autocomplete="off"></label>
+        <label><span>Imagen de la firma</span><input type="file" name="img1" accept="image/png,image/jpeg,image/webp"></label>
       </fieldset>
       <fieldset>
         <legend>Firma 2 (opcional)</legend>
         <label><span>Nombre</span><input name="firma2" autocomplete="off"></label>
         <label><span>Rol</span><input name="rol2" placeholder="Chapter Leader, OWASP Uruguay" autocomplete="off"></label>
+        <label><span>Imagen de la firma</span><input type="file" name="img2" accept="image/png,image/jpeg,image/webp"></label>
       </fieldset>
       <fieldset>
         <legend>Opciones</legend>
@@ -108,77 +112,49 @@ const links = [
 </Base>
 
 <script>
+  import { renderCertificates, signatureFromFile, type Signer } from '~/scripts/certificate';
+
   const form = document.querySelector<HTMLFormElement>('#cert-form')!;
-  const list = document.querySelector<HTMLElement>('#certificado')!;
-  const tpl = document.querySelector<HTMLTemplateElement>('#cert-template')!;
   const count = document.querySelector<HTMLElement>('#cert-count')!;
   const field = (name: string) => form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement;
-  const PLACEHOLDER = 'Nombre Apellido';
-  const DEFAULT_ROLE = 'Chapter Leader, OWASP Uruguay';
+  const TEXT = ['firma1', 'rol1', 'firma2', 'rol2', 'codigo'];
+  const images: Record<string, string> = {};
 
-  // Valores iniciales desde la URL: sirve para mandar un link por persona.
+  // Valores iniciales desde la URL: sirve para mandar un link por persona. Las imágenes no van en la URL.
   const params = new URLSearchParams(location.search);
   field('nombre').value = params.getAll('nombre').join('\n');
-  for (const k of ['firma1', 'rol1', 'firma2', 'rol2', 'codigo']) field(k).value = params.get(k) ?? '';
+  for (const k of TEXT) field(k).value = params.get(k) ?? '';
   (field('tema') as HTMLInputElement).checked = params.get('tema') === 'claro';
-
-  function signBlock(name: string, role: string) {
-    const div = document.createElement('div');
-    div.className = 'cert__sign';
-    const n = document.createElement('strong');
-    n.textContent = name;
-    const r = document.createElement('span');
-    r.textContent = role || DEFAULT_ROLE;
-    div.append(n, r);
-    return div;
-  }
-
-  // El nombre va en una línea: si no entra, se achica (en em, así vale igual en pantalla y en papel).
-  function fit(el: HTMLElement) {
-    const box = el.parentElement!;
-    box.style.setProperty('--fit', '1');
-    const ratio = box.clientWidth / el.scrollWidth;
-    if (ratio < 1) box.style.setProperty('--fit', String(Math.max(ratio * 0.98, 0.45)));
-  }
 
   function render() {
     const names = field('nombre').value.split('\n').map((s) => s.trim()).filter(Boolean);
-    const shown = names.length ? names : [PLACEHOLDER];
     const prefix = field('codigo').value.trim();
-    const signers = ([['firma1', 'rol1'], ['firma2', 'rol2']] as const)
-      .map(([n, r]) => [field(n).value.trim(), field(r).value.trim()] as const)
-      .filter(([n]) => n);
+    const signers: Signer[] = ['1', '2']
+      .map((i) => ({ name: field(`firma${i}`).value.trim(), role: field(`rol${i}`).value.trim(), image: images[i] }))
+      .filter((s) => s.name || s.image);
     const light = (field('tema') as HTMLInputElement).checked;
-
-    list.querySelectorAll('.cert-frame').forEach((el) => el.remove());
-    shown.forEach((name, i) => {
-      const node = tpl.content.cloneNode(true) as DocumentFragment;
-      const cert = node.querySelector<HTMLElement>('.cert')!;
-      cert.classList.toggle('cert--light', light);
-      cert.querySelector<HTMLElement>('[data-field="name"]')!.textContent = name;
-      cert.querySelector<HTMLElement>('[data-field="code"]')!.textContent =
-        prefix ? `Certificado N.º ${prefix}-${String(i + 1).padStart(3, '0')}` : '';
-      const signs = cert.querySelector<HTMLElement>('[data-field="signs"]')!;
-      if (signers.length) signers.forEach(([n, r]) => signs.append(signBlock(n, r)));
-      else signs.append(signBlock('', 'Capítulo OWASP Uruguay'));
-      list.append(node);
-    });
-    list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit);
-    count.textContent = `${shown.length} ${shown.length === 1 ? 'certificado' : 'certificados'}`;
+    const people = names.map((name, i) => ({ name, code: prefix ? `${prefix}-${String(i + 1).padStart(3, '0')}` : '' }));
+    const n = renderCertificates({ people, signers, light });
+    count.textContent = `${n} ${n === 1 ? 'certificado' : 'certificados'}`;
 
     const q = new URLSearchParams();
-    names.forEach((n) => q.append('nombre', n));
-    for (const k of ['firma1', 'rol1', 'firma2', 'rol2', 'codigo']) if (field(k).value.trim()) q.set(k, field(k).value.trim());
+    names.forEach((name) => q.append('nombre', name));
+    for (const k of TEXT) if (field(k).value.trim()) q.set(k, field(k).value.trim());
     if (light) q.set('tema', 'claro');
     history.replaceState(null, '', q.size ? `?${q}` : location.pathname);
   }
 
   form.addEventListener('input', render);
+  form.addEventListener('change', async (e) => {
+    const input = e.target as HTMLInputElement;
+    const m = input.name.match(/^img([12])$/);
+    if (!m) return;
+    const file = input.files?.[0];
+    if (file) images[m[1]] = await signatureFromFile(file);
+    else delete images[m[1]];
+    render();
+  });
   form.addEventListener('submit', (e) => e.preventDefault());
   document.querySelector('#cert-print')!.addEventListener('click', () => window.print());
-  // Al imprimir cambia el ancho de la hoja: se recalcula el ajuste del nombre.
-  window.addEventListener('beforeprint', () => list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit));
-  window.addEventListener('resize', () => list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit));
-  document.fonts?.ready.then(() => list.querySelectorAll<HTMLElement>('[data-field="name"]').forEach(fit));
   render();
 </script>
