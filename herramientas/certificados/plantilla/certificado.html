@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Certificado de asistencia</title>
+  <link rel="stylesheet" href="../../../src/assets/brand/tokens.css">
+  <link rel="stylesheet" href="certificado.css">
+</head>
+<body>
+  <!-- generar.mjs completa la hoja con window.certificado.render(...). Abierto a mano muestra el ejemplo. -->
+  <div class="cert-frame">
+    <article class="cert">
+      <div class="cert__art" aria-hidden="true">
+        <span class="cert__sun"></span>
+        <span class="cert__quarter"></span>
+        <span class="cert__dots"></span>
+        <img class="cert__logo" src="../../../src/assets/brand/avispa-negra.svg" alt="">
+      </div>
+      <div class="cert__body">
+        <p class="cert__eyebrow" data-field="encabezado">Capítulo OWASP Uruguay</p>
+        <span class="cert__bar"></span>
+        <h1 class="cert__title"><span data-field="titulo">Certificado de</span> <em data-field="destacado">asistencia</em></h1>
+        <p class="cert__lead" data-field="intro">Se certifica que</p>
+        <p class="cert__name"><span data-field="nombre">Nombre Apellido</span></p>
+        <p class="cert__text" data-field="texto">asistió al <strong>Evento</strong>, realizado el 1 de enero en Montevideo.</p>
+        <p class="cert__facts" data-field="datos"><span>Montevideo</span><span>01.01.2027</span></p>
+        <div class="cert__foot">
+          <div class="cert__signs" data-field="firmas"></div>
+          <div class="cert__seal">
+            <img src="sello-owasp-uy.png" alt="OWASP Uruguay" width="160" height="160">
+            <span>OWASP<br><b>Uruguay</b></span>
+          </div>
+        </div>
+        <p class="cert__code" data-field="codigo"></p>
+      </div>
+    </article>
+  </div>
+  <script src="certificado.js"></script>
+</body>
+</html>
