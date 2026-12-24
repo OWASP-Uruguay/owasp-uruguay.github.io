@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Sorteo</title>
+  <link rel="icon" href="../../public/favicons/avispa/favicon.svg">
+  <link rel="stylesheet" href="../../src/assets/brand/tokens.css">
+  <link rel="stylesheet" href="sorteo.css">
+</head>
+<body>
+<!-- Los textos marcados con data-cfg salen del config.json del evento (ver README.md). -->
+<div class="prize-roulette" id="ruleta">
+<div class="draw-toolbar">
+<div class="draw-brand">
+<img src="logo-owasp-uy.png" alt="OWASP Uruguay" width="48" height="48">
+<span><span data-cfg="marca.0"></span> <b data-cfg="marca.1"></b></span>
+</div>
+<button id="fullscreen" class="secondary" type="button" aria-label="Alternar pantalla completa">Pantalla completa</button>
+</div>
+<section class="intro">
+<div class="eyebrow"><span></span> <b data-cfg="lema"></b></div>
+<h1><span data-cfg="titulo.0"></span><br><em data-cfg="titulo.1"></em></h1>
+<p data-cfg="subtitulo"></p>
+</section>
+<section class="prize-catalog" aria-labelledby="prize-catalog-title">
+  <h2 id="prize-catalog-title">Premios para compartir</h2>
+  <p>La asignación de premios es independiente del orden del sorteo.</p>
+  <ul class="prize-catalog__list" id="prize-list"></ul>
+</section>
+<section class="prize-places" aria-label="Ganadores de igual importancia">
+  <div class="prize-places__intro"><h2 data-cfg="lugares"></h2><p>Confirmamos cada ganador cuando la persona está presente.</p></div>
+  <div class="prize-places__grid" id="prize-places"></div>
+</section>
+<section class="arena" aria-label="Ruleta de premios">
+<div class="stage-label">
+<span>LA RULETA DE LA COMUNIDAD</span>
+<span id="stage-status">ESPERANDO PARTICIPANTES</span>
+</div>
+<div class="wheel-layout">
+<div class="wheel-wrap">
+<div class="pointer"></div>
+<canvas id="wheel" width="1000" height="1000" aria-label="Ruleta de premios"></canvas>
+<div class="hub">
+<img src="../../src/assets/brand/avispa-negra.svg" alt="" width="100" height="100">
+<span><span data-cfg="centro.0"></span><span class="plus" data-cfg="centro.1"></span></span>
+<small data-cfg="centro.2"></small>
+</div>
+</div>
+<div class="controls">
+<div class="draw-kicker" id="draw-kicker">EL PRÓXIMO PREMIO ES PARA…</div>
+<div class="name-display" id="winner-name" aria-live="polite">¿Quién<br>será?</div>
+<p id="draw-help">Cargá la lista de asistentes presentes para empezar el sorteo.</p>
+<button id="upload" class="primary">＋ &nbsp; Cargar CSV de Eventbrite</button>
+<button id="spin" class="primary" hidden>Girar la ruleta <span>↻</span></button>
+<div id="winner-actions" hidden>
+<button id="next" class="primary">Está presente · confirmar ganador</button>
+<button id="skip" class="secondary">Omitir participante · no está</button>
+</div>
+<button id="replace" class="text-button" hidden>Cargar CSV de Eventbrite</button>
+<p class="privacy"><span>◈</span> Solo nombres en pantalla. Los correos son privados.</p>
+<div class="stats">
+<div><b id="remaining">—</b><span>PARTICIPANTES</span></div>
+<div><b id="awarded">0</b><span>CONFIRMADOS</span></div>
+<div><b id="skipped">0</b><span>OMITIDOS</span></div>
+</div>
+</div>
+</div>
+<div class="stage-foot">
+<span>CADA PERSONA, UNA OPORTUNIDAD POR VEZ.</span>
+<span>Hecho en comunidad <i>✳</i></span>
+</div>
+</section>
+<section class="below">
+<div class="history-heading">
+<div>
+<div class="eyebrow">LA SUERTE DE COMPARTIR</div>
+<h2>Quienes se llevan un premio<span>✳</span></h2>
+</div>
+<span id="history-count">El primer nombre puede ser el tuyo.</span>
+</div>
+<div id="history" class="history">
+<div class="empty-history">Una comunidad llena de posibilidades. Que empiece el sorteo.</div>
+</div>
+</section>
+<div class="draw-footer">
+<span>Capítulo OWASP Uruguay <span class="muted" data-cfg="pie"></span></span>
+<div>
+<span id="saved-status">El sorteo se guarda en este navegador</span>
+<button id="reset" class="text-button" hidden>Reiniciar sorteo</button>
+</div>
+</div>
+<input id="file" type="file" accept=".csv,text/csv" hidden>
+<div id="toast" role="status" hidden></div>
+<dialog id="import-dialog">
+<form method="dialog">
+<div class="eyebrow">IMPORTAR DESDE EVENTBRITE</div>
+<h2>Sumá a la comunidad.</h2>
+<p>Elegí las columnas del archivo. Solo participan las personas marcadas como presentes o con check-in. Los correos no se muestran.</p>
+<div class="mapping">
+<label>Nombre<select id="first-map"></select></label>
+<label>Apellido <span>(opcional)</span><select id="last-map"></select></label>
+<label>Correo del asistente<select id="email-map"></select></label>
+<label>Asistencia / check-in<select id="attendance-map"></select></label>
+</div>
+<p class="hint">Se aceptan Attended, Checked in, Yes, True, 1, Sí, Asistió, Acreditado o una fecha de check-in. La inscripción por sí sola no cuenta como asistencia.</p>
+<p id="import-error" role="alert"></p>
+<div class="dialog-actions">
+<button value="cancel" class="secondary">Cancelar</button>
+<button id="confirm-import" type="button" class="primary">Importar asistentes</button>
+</div>
+</form>
+</dialog>
+<dialog id="clear-dialog">
+<h2>¿Reiniciar el sorteo?</h2>
+<p>Se borrarán de este navegador la lista de participantes, los ganadores y las personas omitidas. Podés volver a cargar el CSV para empezar de nuevo.</p>
+<div class="dialog-actions">
+<button id="cancel-clear" class="secondary">Conservar sorteo</button>
+<button id="confirm-clear" class="primary">Reiniciar sorteo</button>
+</div>
+</dialog>
+<noscript><p>Activá JavaScript para cargar el CSV y usar la ruleta.</p></noscript>
+</div>
+<script type="module" src="sorteo.js"></script>
+</body>
+</html>

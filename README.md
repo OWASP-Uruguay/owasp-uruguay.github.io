@@ -88,6 +88,7 @@ magick mogrify -resize '1600x1600>' -quality 75 -strip *.jpg
 Herramientas que usamos en los eventos y que no se publican en el sitio. Cada una tiene su README con el detalle y sirve para la próxima edición cambiando su configuración.
 
 - [Certificados de asistencia](herramientas/certificados/README.md): cruza las solicitudes del formulario con el check-in de Eventbrite y genera un PDF por persona, con la lista para mandarlos por mail.
+- [Sorteo de premios](herramientas/sorteo/README.md): ruleta para sortear premios entre quienes hicieron check-in, a partir del CSV de Eventbrite, con pantalla completa para proyectar.
 
 ## Publicación
 

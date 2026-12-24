@@ -15,7 +15,8 @@
     "test": "npm run test:unit && npm run build && npm run test:dist",
     "verify": "sh scripts/verify.sh",
     "certificados": "node herramientas/certificados/generar.mjs",
-    "certificados:verificar": "node herramientas/certificados/verificar.mjs"
+    "certificados:verificar": "node herramientas/certificados/verificar.mjs",
+    "sorteo": "node herramientas/sorteo/servir.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.2",

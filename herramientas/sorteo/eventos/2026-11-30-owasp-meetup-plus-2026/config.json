@@ -1,0 +1,16 @@
+{
+  "marca": ["OWASP Meetup+", "2026"],
+  "lema": "UNA COMUNIDAD. MUCHOS PREMIOS.",
+  "titulo": ["Un poco de suerte.", "Una gran comunidad."],
+  "subtitulo": "El sorteo del OWASP Meetup+ Uruguay 2026.",
+  "ganadores": 4,
+  "lugares": "Cuatro ganadores. La misma oportunidad.",
+  "premios": [
+    { "cantidad": 2, "texto": "entradas para LLM Day" },
+    { "cantidad": 1, "texto": "suscripción de OWASP" },
+    { "cantidad": 1, "texto": "badge de OWASP" }
+  ],
+  "centro": ["MEETUP", "+", "URUGUAY 2026"],
+  "ruleta": ["SUERTE", "MEETUP+", "OWASP UY"],
+  "pie": "/ Meetup+ 2026"
+}
