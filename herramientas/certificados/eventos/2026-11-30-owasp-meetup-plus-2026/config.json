@@ -1,0 +1,11 @@
+{
+  "codigo": "OMU26",
+  "tema": "claro",
+  "encabezado": "Capítulo OWASP Uruguay",
+  "titulo": "Certificado de",
+  "destacado": "asistencia",
+  "intro": "Se certifica que",
+  "texto": "asistió al <strong>OWASP Meetup+ Uruguay 2026</strong>, una jornada abierta y gratuita sobre ciberseguridad, realizada el lunes 30 de noviembre de 2026 en el Auditorio Mario Benedetti, Torre de las Telecomunicaciones de ANTEL, Montevideo.",
+  "datos": ["Montevideo", "30.11.2026", "09:00 a 18:00"],
+  "firmas": [{ "imagen": "firma.png", "rol": "OWASP Uruguay" }]
+}

@@ -26,6 +26,7 @@ Para ver cómo se verá el sitio otro día: `NOW=2027-01-15 npm run dev`. Sirve 
 | Eventos pasados y futuros | `src/content/events/<AAAA-MM-DD-slug>/index.mdx`, con `fotos/`, `oradores/`, `sponsors/` y `adjuntos/` |
 | Enlaces, redes, aviso de sitio no oficial, favicon | `src/data/site.ts` |
 | Logos | `src/assets/brand/` y `public/favicons/` |
+| Herramientas para eventos (no son parte del sitio) | `herramientas/`, ver [Herramientas extra](#herramientas-extra) |
 
 ## La portada
 
@@ -81,6 +82,12 @@ JPG horizontal, 1600 px de ancho como máximo, menos de 400 KB, sin metadatos (E
 ```sh
 magick mogrify -resize '1600x1600>' -quality 75 -strip *.jpg
 ```
+
+## Herramientas extra
+
+Herramientas que usamos en los eventos y que no se publican en el sitio. Cada una tiene su README con el detalle y sirve para la próxima edición cambiando su configuración.
+
+- [Certificados de asistencia](herramientas/certificados/README.md): cruza las solicitudes del formulario con el check-in de Eventbrite y genera un PDF por persona, con la lista para mandarlos por mail.
 
 ## Publicación
 

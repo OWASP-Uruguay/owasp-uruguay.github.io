@@ -13,7 +13,9 @@
     "test:unit": "node --test 'tests/unit/*.test.ts'",
     "test:dist": "node --test 'tests/dist/*.test.ts'",
     "test": "npm run test:unit && npm run build && npm run test:dist",
-    "verify": "sh scripts/verify.sh"
+    "verify": "sh scripts/verify.sh",
+    "certificados": "node herramientas/certificados/generar.mjs",
+    "certificados:verificar": "node herramientas/certificados/verificar.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.2",
@@ -24,6 +26,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.10",
     "@types/node": "^24.19.0",
+    "playwright": "^1.63.0",
     "typescript": "^6.0.3"
   }
 }
